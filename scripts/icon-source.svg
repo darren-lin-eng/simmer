@@ -5,27 +5,56 @@
       <stop offset="0.55" stop-color="#bfeaff"/>
       <stop offset="1" stop-color="#d4f7b8"/>
     </linearGradient>
-    <radialGradient id="orb" cx="0.5" cy="1.1" r="1.05">
+    <radialGradient id="pot" cx="0.42" cy="0.2" r="1.1">
       <stop offset="0" stop-color="#8ff07a"/>
-      <stop offset="0.55" stop-color="#2fa83a"/>
-      <stop offset="1" stop-color="#0f5f18"/>
+      <stop offset="0.45" stop-color="#2fa83a"/>
+      <stop offset="1" stop-color="#0c5214"/>
     </radialGradient>
-    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9f7a6"/>
+      <stop offset="1" stop-color="#1b7a25"/>
+    </linearGradient>
+    <radialGradient id="water" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#e9fbff"/>
+      <stop offset="0.6" stop-color="#7fd8ff"/>
+      <stop offset="1" stop-color="#1f8fd6"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
     </linearGradient>
     <radialGradient id="bub" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="0.92" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="0.92" stop-color="#ffffff" stop-opacity="0.8"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="512" height="512" fill="url(#sky)"/>
-  <ellipse cx="256" cy="403" rx="120" ry="18" fill="#0a4a7a" opacity="0.18"/>
-  <circle cx="256" cy="256" r="150" fill="url(#orb)"/>
-  <path d="M 256 343.4 C 161.76 264.74, 220.66 177.34, 267.78 168.60000000000002 C 344.35 212.3, 320.79 299.7, 256 343.4 Z" fill="#ffffff" opacity="0.96"/>
-  <path d="M 256 338 Q 260 246 278 186" stroke="#2fa83a" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <ellipse cx="256" cy="178" rx="108" ry="60" fill="url(#gloss)"/>
-  <circle cx="403" cy="118" r="33" fill="url(#bub)"/>
-  <circle cx="103" cy="151" r="19.5" fill="url(#bub)"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <g fill="none" stroke="url(#steam)" stroke-width="17" stroke-linecap="round">
+      <path d="M206 214 C186 186 226 166 206 136 C190 112 214 96 210 76"/>
+      <path d="M258 208 C238 176 280 156 258 122 C242 96 268 80 262 58"/>
+      <path d="M310 214 C292 188 330 168 310 140 C296 118 318 104 314 86"/>
+    </g>
+    <ellipse cx="256" cy="420" rx="150" ry="16" fill="#0a4a7a" opacity="0.2"/>
+    <rect x="90" y="262" width="58" height="28" rx="14" fill="url(#rim)"/>
+    <rect x="364" y="262" width="58" height="28" rx="14" fill="url(#rim)"/>
+    <path d="M128 252 L142 366 Q148 408 192 410 L320 410 Q364 408 370 366 L384 252 Z" fill="url(#pot)"/>
+    <path d="M160 270 Q156 330 170 382" stroke="url(#gloss)" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M140 282 L368 282 L366 300 Q256 322 146 300 Z" fill="#ffffff" opacity="0.28"/>
+    <ellipse cx="300" cy="350" rx="38" ry="22" fill="#ffffff" opacity="0.1"/>
+    <ellipse cx="256" cy="252" rx="132" ry="30" fill="url(#rim)"/>
+    <ellipse cx="256" cy="254" rx="116" ry="21" fill="url(#water)"/>
+    <circle cx="214" cy="250" r="9" fill="url(#bub)"/>
+    <circle cx="242" cy="258" r="6" fill="url(#bub)"/>
+    <circle cx="300" cy="252" r="7" fill="url(#bub)"/>
+    <path d="M262 258 C254 248 262 238 276 236 C282 246 276 256 262 258 Z" fill="#2fa83a"/>
+    <path d="M263 257 L276 237" stroke="#b9f7a6" stroke-width="2"/>
+  </g>
+  <circle cx="404" cy="118" r="30" fill="url(#bub)"/>
+  <circle cx="110" cy="150" r="17" fill="url(#bub)"/>
 </svg>
