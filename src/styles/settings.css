@@ -1,1 +1,180 @@
-/* settings screen styles */
+/* Settings: ruled sections, real fieldsets, the reset action buried at the bottom. */
+
+.settings {
+  max-width: 40rem;
+}
+
+.settings .set-group {
+  border: 0;
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.settings .set-group > legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+
+.settings .set-group .row-actions {
+  margin: 0;
+}
+
+.settings .last-backup {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--s-4);
+}
+
+.settings .set-status {
+  font-size: var(--t-small);
+  margin: 0;
+}
+
+.settings input[type='file'] {
+  font: inherit;
+  font-size: max(16px, 1rem);
+  min-height: var(--tap);
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.settings input[type='file']::file-selector-button {
+  min-height: var(--tap);
+  margin-right: var(--s-3);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings input[type='file']::file-selector-button:active {
+  background: var(--rule);
+}
+
+.settings .set-facts {
+  margin: 0 0 var(--s-4);
+}
+
+.settings .set-facts > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--s-1) var(--s-4);
+  padding: var(--s-2) 0;
+  border-bottom: var(--border);
+}
+
+.settings .set-facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding-top: 0.2em;
+}
+
+.settings .set-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 26rem) {
+  .settings .set-facts > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings .set-note {
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: var(--border);
+  text-wrap: pretty;
+}
+
+/* Import choice sheet */
+
+.import-summary {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-lead, 1.125rem);
+  margin: var(--s-2) 0 var(--s-4);
+}
+
+.import-file {
+  margin: var(--s-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.import-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.import-choices li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3) 0;
+  border-top: var(--border);
+}
+
+.import-choices li p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 22rem) {
+  .import-choices li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reset, buried */
+
+.settings .reset {
+  margin-top: var(--s-16);
+  border-top: 1px solid var(--rule-strong);
+  padding-top: var(--s-2);
+}
+
+.settings .reset > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
+}
+
+.settings .reset > summary:hover {
+  color: var(--ink);
+}
+
+.settings .reset[open] > summary {
+  color: var(--signal-err);
+}
+
+.settings .reset-body {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-2) 0 var(--s-6);
+}
+
+.settings .reset-body p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.settings .reset-body .row-actions {
+  margin: 0;
+}
