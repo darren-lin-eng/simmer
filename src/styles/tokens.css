@@ -1,0 +1,84 @@
+/* Citrus grove. Roles are named by job, never by hue. Light is the default theme. */
+:root {
+  --paper: #fff1b8;
+  --paper-raised: #fffbe0;
+  --paper-press: #f7e59a;
+  --ink: #2b2100;
+  --ink-muted: #62531a;
+  --rule: #e3d27a;
+  --rule-strong: #b9a74a;
+  --accent: #b7390a;
+  --accent-press: #93300a;
+  --accent-2: #2f6e0f;
+  --on-accent: #fffbe0;
+  --signal-ok: #2f6b3f;
+  --signal-warn: #7a4f00;
+  --signal-err: #a31d1d;
+  color-scheme: light;
+
+  --font-display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, 'Courier New', monospace;
+
+  --radius: 2px;
+  --border: 1px solid var(--rule);
+  --shadow: none;
+
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 480ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+
+  /* Type scale. Metadata is 0.75rem; the recipe title is at least four times that. */
+  --t-meta: 0.75rem;
+  --t-small: 0.875rem;
+  --t-body: 1.0625rem;
+  --t-lead: 1.25rem;
+  --t-h2: 1.375rem;
+  --t-h1: 2.25rem;
+  --t-title: clamp(3rem, 9vw, 4.25rem);
+
+  --tap: 44px;
+  --nav-h: 3.5rem;
+  --measure: 66ch;
+}
+
+:root[data-theme='dark'] {
+  --paper: #1f1a05;
+  --paper-raised: #2a2408;
+  --paper-press: #363011;
+  --ink: #fff1b8;
+  --ink-muted: #cbbd72;
+  --rule: #4a4210;
+  --rule-strong: #776a24;
+  --accent: #ff8a3d;
+  --accent-press: #ffa465;
+  --accent-2: #a6e04f;
+  --on-accent: #1f1a05;
+  --signal-ok: #6fcf8b;
+  --signal-warn: #e0b04a;
+  --signal-err: #f27b7b;
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-muted: #3f3404;
+    --rule: #8f7d22;
+    --rule-strong: #5c4f10;
+  }
+  :root[data-theme='dark'] {
+    --ink-muted: #f1e3a0;
+    --rule: #9a8a35;
+    --rule-strong: #c9b85c;
+  }
+}

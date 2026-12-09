@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#fff1b8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kitchen" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Personal recipes, timers and cooking mode." />
+    <title>Recipes · Kitchen Card</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // Applies the stored theme before first paint. Light unless the person chose otherwise.
+      (function () {
+        var pref = 'light';
+        try {
+          pref = localStorage.getItem('kc-theme') || 'light';
+        } catch (e) {}
+        var dark =
+          pref === 'dark' ||
+          (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#1f1a05' : '#fff1b8');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript><p style="padding: 1rem">Kitchen Card needs JavaScript turned on.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
