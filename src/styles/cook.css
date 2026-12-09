@@ -1,1 +1,347 @@
-/* cook screen styles */
+/* Cooking mode: the one screen that gets the huge numeral and large serif text. */
+
+.cook {
+  padding-bottom: calc(var(--cook-bottom-h, 8rem) + var(--s-6));
+}
+
+.cook-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-bottom: var(--s-2);
+  border-bottom: var(--border);
+}
+
+.cook-title {
+  margin: 0;
+  font-size: var(--t-body);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cook-exit {
+  flex: none;
+  padding: 0 var(--s-2);
+  margin-right: calc(-1 * var(--s-2));
+}
+
+/* ---------- Servings chooser ---------- */
+
+.cook-choose {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-top: var(--s-8);
+}
+
+.cook-choose-h {
+  margin: 0;
+  font-size: var(--t-h1);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.cook-choose .meta {
+  margin: calc(-1 * var(--s-2)) 0 0;
+}
+
+.cook-start {
+  width: 100%;
+  max-width: 24rem;
+  min-height: 4rem;
+  margin-top: var(--s-4);
+}
+
+/* ---------- Step bar and quiet lines ---------- */
+
+.cook-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) 0;
+}
+
+.cook-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+}
+
+.cook-size {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.cook-size legend {
+  float: left;
+  margin: 0 var(--s-2) 0 0;
+  padding: 0;
+}
+
+.cook-size .segmented label {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  padding: 0 var(--s-3);
+}
+
+.cook-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-2);
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+}
+
+.cook-resume .btn {
+  font-size: var(--t-small);
+  padding: 0 var(--s-2);
+}
+
+.cook-quiet {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+}
+
+.cook-warn {
+  margin-bottom: var(--s-3);
+}
+
+/* ---------- The step ---------- */
+
+.cook-stage {
+  touch-action: pan-y;
+  overflow-x: clip;
+}
+
+.cook-slide.from-next {
+  animation: cook-from-next 180ms var(--ease);
+}
+
+.cook-slide.from-prev {
+  animation: cook-from-prev 180ms var(--ease);
+}
+
+@keyframes cook-from-next {
+  from {
+    transform: translateX(1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes cook-from-prev {
+  from {
+    transform: translateX(-1.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cook-slide.from-next,
+  .cook-slide.from-prev {
+    animation: none;
+  }
+}
+
+.cook-step {
+  display: grid;
+  grid-template-columns: minmax(2ch, auto) minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-2) 0 var(--s-6);
+}
+
+.cook-num {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: clamp(4.5rem, 20vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--accent-2);
+  text-align: right;
+}
+
+.cook-text {
+  font-family: var(--font-display);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  max-width: 30ch;
+  padding-top: 0.2em;
+}
+
+.cook-text:focus {
+  outline: none;
+}
+
+.cook-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cook-text p {
+  margin: 0;
+}
+
+.cook-text.size-s {
+  font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+}
+
+.cook-text.size-m {
+  font-size: clamp(1.625rem, 7vw, 2.25rem);
+}
+
+.cook-text.size-l {
+  font-size: clamp(2rem, 9vw, 2.875rem);
+  line-height: 1.25;
+}
+
+/* Very narrow screens: numeral above the text so the text keeps its width. */
+@media (max-width: 22rem) {
+  .cook-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+  }
+  .cook-num {
+    text-align: left;
+  }
+}
+
+/* ---------- Ingredients, timers and notes for the step ---------- */
+
+.cook-ings {
+  margin-bottom: var(--s-6);
+}
+
+.cook-ings h2 {
+  margin: 0 0 var(--s-1);
+}
+
+.cook-ings .ing-qty,
+.cook-ings .ing-unit {
+  font-size: var(--t-body);
+}
+
+.cook-ings .ing-name {
+  font-size: var(--t-lead);
+}
+
+.cook-ings .ing {
+  grid-template-columns: 5ch 6ch 1fr;
+}
+
+.cook-timers {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
+}
+
+.cook-timer-start {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 4rem;
+  text-align: left;
+  font-size: var(--t-lead);
+}
+
+.cook-timer-start .clock {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.cook-timers .timer {
+  padding: var(--s-3) 0;
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+.cook-notes {
+  margin-bottom: var(--s-6);
+}
+
+.cook-note {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-1) 0 var(--s-1) var(--s-3);
+  border-left: 2px solid var(--rule-strong);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--t-lead);
+  color: var(--ink-muted);
+  max-width: var(--measure);
+  overflow-wrap: break-word;
+  white-space: pre-line;
+}
+
+.cook-all {
+  margin-bottom: var(--s-4);
+}
+
+/* ---------- Fixed controls ---------- */
+
+.cook-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-top: var(--border);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cook-bottom:empty {
+  display: none;
+}
+
+.cook-nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+}
+
+.cook-nav .btn {
+  min-height: 4rem;
+}
+
+@media (min-width: 768px) {
+  .cook-nav {
+    max-width: 46rem;
+    padding-left: var(--s-8);
+    padding-right: var(--s-8);
+  }
+}
+
+@media print {
+  .cook-bottom {
+    display: none;
+  }
+}
