@@ -161,6 +161,7 @@ export function RecipesIndex({ params }: { params: URLSearchParams }) {
                 return (
                   <li key={r.id}>
                     <a href={href.recipe(r.id)}>
+                      <TimeLeaf minutes={total} />
                       <span class="recipe-title">
                         {r.title}
                         {r.isSample && <span class="label sample">Sample</span>}
@@ -184,6 +185,25 @@ export function RecipesIndex({ params }: { params: URLSearchParams }) {
         </>
       )}
     </>
+  );
+}
+
+/** Total time in a leaf in the left gutter. Hidden from screen readers: the meta line says it too. */
+function TimeLeaf({ minutes }: { minutes: number | undefined }) {
+  if (minutes === undefined) {
+    return (
+      <span class="recipe-time is-empty" aria-hidden="true">
+        –
+      </span>
+    );
+  }
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return (
+    <span class="recipe-time" aria-hidden="true">
+      {h > 0 ? `${h}h${m ? String(m).padStart(2, '0') : ''}` : m}
+      {h === 0 && <small>min</small>}
+    </span>
   );
 }
 

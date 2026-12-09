@@ -2,13 +2,16 @@
 
 For the owner only. Never shown in the app.
 
-## Direction (current): Aero
+## Direction (current): Kitchen Aero
 
-On request, the look changed to Frutiger Aero: a sky-to-grass gradient, frosted glass panels, glossy pill buttons, floating bubbles, a glossy green orb for step numbers, and Nunito (a rounded humanist sans) for everything. This deliberately overrides the original brief's banned list (gradients, glass, big radii, shadows, blue). Structure and behaviour are unchanged. The visual layer lives in `src/styles/aero.css` plus the tokens.
+Frutiger Aero's sky, gloss and fresh green, kept only where they mean something. An earlier maximal pass (animated scene with fish, butterflies, sparkles, rainbow-edged glass cards, chrome text) was removed because it was decoration applied regardless of content, and rounded glass boxes read as generic AI design.
 
-Kept from before: every text and background pair passes contrast (axe clean in both themes; white on the green button is 5.1:1, blue accent 6.4:1), there is a calm option under reduced motion (no drifting bubbles, no pulsing), and forced colours drop the gradients.
+- **One shape:** the leaf from the app icon, with two round corners and two sharp ones. Buttons, the current tab, time markers and step numbers are leaves, so nothing is a symmetric bubble box. Step leaves alternate direction down the method.
+- **Uneven proportions:** oversized, tight titles; a wide left gutter holding each recipe's total time in a green leaf; section rules that fade out to the right; content hung left with open sky beside it on wide screens. Rows, not cards.
+- **Motion only for cooking:** bubbles rise inside a running timer's digits like a pot at a simmer, and rings spread from a finished timer like a drop in water. Cooking mode and every other screen hold still. Reduced motion stops both.
+- **Nunito** throughout; glossy green for go, blue for the current choice and running time.
 
-The rubric below was scored against the earlier "Citrus grove" card-file design and has not been rescored for Aero.
+The rubric below was scored against the earlier Citrus grove design and has not been rescored.
 
 ## Direction (earlier): Citrus grove
 
