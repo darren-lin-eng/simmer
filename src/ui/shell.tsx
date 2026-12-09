@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { dismissNotice, useApp } from '../state/store';
 import { isRinging } from '../lib/timers';
 import { AlarmBar, TimerStrip } from './strip';
+import { AeroScene } from './scene';
 import { href, type Route } from './router';
 
 declare const __APP_VERSION__: string;
@@ -33,32 +34,6 @@ function UpdateBar() {
       <button type="button" class="btn" onClick={() => void fn(true)}>
         Reload
       </button>
-    </div>
-  );
-}
-
-/** Decorative bubbles rising behind the app. Fixed positions so every load looks the same. */
-const BUBBLES: [left: number, size: number, duration: number, delay: number][] = [
-  [4, 46, 19, 0],
-  [14, 18, 13, -6],
-  [23, 70, 24, -14],
-  [35, 26, 16, -3],
-  [47, 34, 21, -11],
-  [58, 14, 12, -8],
-  [66, 58, 26, -2],
-  [76, 22, 15, -12],
-  [85, 40, 20, -5],
-  [93, 16, 14, -9],
-  [9, 28, 22, -17],
-  [53, 50, 28, -20],
-];
-
-function Bubbles() {
-  return (
-    <div class="bubbles" aria-hidden="true">
-      {BUBBLES.map(([left, size, duration, delay], i) => (
-        <span key={i} style={`--x:${left}vw;--d:${size}px;--t:${duration}s;--w:${delay}s`} />
-      ))}
     </div>
   );
 }
@@ -135,7 +110,7 @@ export function Shell({ route, children }: { route: Route; children: ComponentCh
       >
         Skip to content
       </a>
-      <Bubbles />
+      <AeroScene />
       <UpdateBar />
       <Notice />
       {cooking && <AlarmBar />}
