@@ -25,6 +25,7 @@ import { Dialog } from '../ui/dialog';
 import { APP_VERSION } from '../ui/shell';
 import { onSoundChange, playBurst, soundOn, unlockAudio } from '../ui/alarm';
 import { SoundState } from './timers';
+import { ClockSection } from '../ui/clock-handoff';
 
 export function SettingsScreen() {
   useTitle('Settings · Kitchen Card');
@@ -40,6 +41,7 @@ export function SettingsScreen() {
       <BackupSection />
       <StorageSection />
       <DisplaySection />
+      <ClockSection />
       <SoundSection />
       <section aria-labelledby="set-version-h">
         <h2 id="set-version-h" class="section">

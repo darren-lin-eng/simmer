@@ -9,6 +9,13 @@ import type { UnitSystem } from '../lib/units';
 import * as T from '../lib/timers';
 import { newId } from '../lib/ids';
 import { sampleRecipes } from '../data/samples';
+import {
+  clockShortcutUrl,
+  DEFAULT_SHORTCUT_NAME,
+  handoffAction,
+  isAppleMobile,
+  openExternal,
+} from '../lib/handoff';
 import { playBurst, startAlarm, stopAlarm, unlockAudio } from '../ui/alarm';
 import { planMerge, base64ToBlob, type PhotoBlob } from '../lib/backup';
 import type { Backup } from '../lib/schema';
@@ -23,6 +30,11 @@ export type Settings = {
   firstLaunchAt: number;
   lastBackupAt?: number;
   lastChangeAt?: number;
+  /** Also start an iPhone Clock timer, through a Shortcut, whenever a timer starts. */
+  clockHandoff: boolean;
+  /** Set once the person says the Shortcut exists; until then the app asks first. */
+  shortcutReady: boolean;
+  shortcutName: string;
 };
 
 export type Persisted = 'yes' | 'no' | 'unsupported' | 'unknown';
@@ -39,6 +51,8 @@ export type AppState = {
   notice?: string;
   announcement: string;
   routeTitle: string;
+  /** Seconds of a timer waiting on the one-time Clock set-up question, if any. */
+  clockPrompt?: { seconds: number };
 };
 
 export type Result = { ok: true } | { ok: false; message: string };
@@ -48,6 +62,9 @@ const DEFAULT_SETTINGS: Settings = {
   theme: 'light',
   textSize: 'm',
   firstLaunchAt: 0,
+  clockHandoff: true,
+  shortcutReady: false,
+  shortcutName: DEFAULT_SHORTCUT_NAME,
 };
 
 let state: AppState = {
@@ -339,6 +356,31 @@ export function timerById(id: string): TimerState | undefined {
 }
 
 /** Starts a timer. Call from a tap handler so iOS lets the alarm play later. */
+/** Starts the matching iPhone Clock timer, or asks once how to set that up. Runs inside the tap. */
+/** After "Not now", the question waits until the app is opened again. */
+let askedThisVisit = false;
+
+function handOffToClock(seconds: number) {
+  const action = handoffAction(state.settings, isAppleMobile(navigator));
+  if (action === 'open') openExternal(clockShortcutUrl(state.settings.shortcutName, seconds));
+  else if (action === 'ask' && !askedThisVisit) {
+    askedThisVisit = true;
+    set({ clockPrompt: { seconds } });
+  }
+}
+
+/** Answers the one-time question. "ready" also starts the Clock timer for the waiting timer. */
+export function answerClockPrompt(answer: 'ready' | 'later' | 'off'): void {
+  const waiting = state.clockPrompt;
+  set({ clockPrompt: undefined });
+  if (answer === 'ready') {
+    void updateSettings({ shortcutReady: true, clockHandoff: true });
+    if (waiting) openExternal(clockShortcutUrl(state.settings.shortcutName, waiting.seconds));
+  } else if (answer === 'off') {
+    void updateSettings({ clockHandoff: false });
+  }
+}
+
 export function startTimer(
   label: string,
   durationMs: number,
@@ -356,6 +398,7 @@ export function startTimer(
     link,
   );
   setTimers([...state.timers, t]);
+  handOffToClock(durationMs / 1000);
   ensureTicking();
   return { ok: true, id };
 }

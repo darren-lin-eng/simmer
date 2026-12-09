@@ -181,3 +181,19 @@
 .settings .reset-body .row-actions {
   margin: 0;
 }
+
+.clock-steps {
+  margin: var(--s-2) 0 0;
+  padding-left: var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.clock-how summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--accent);
+}

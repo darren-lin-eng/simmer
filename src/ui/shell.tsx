@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { dismissNotice, useApp } from '../state/store';
 import { isRinging } from '../lib/timers';
 import { AlarmBar, TimerStrip } from './strip';
+import { ClockPrompt } from './clock-handoff';
 import { href, type Route } from './router';
 
 declare const __APP_VERSION__: string;
@@ -126,6 +127,7 @@ export function Shell({ route, children }: { route: Route; children: ComponentCh
           </nav>
         </div>
       )}
+      <ClockPrompt />
       <div class="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
