@@ -6,6 +6,11 @@ import { RecipesIndex } from './routes/recipes';
 import { NotFound } from './routes/notfound';
 import { RecipeView } from './routes/recipe';
 import { RecipeEditor } from './routes/editor';
+import { TimersScreen } from './routes/timers';
+import { CookMode } from './routes/cook';
+import { FinishLog } from './routes/finish';
+import { LogEntryView, LogScreen } from './routes/log';
+import { SettingsScreen } from './routes/settings';
 
 function Screen({ route }: { route: Route }) {
   switch (route.name) {
@@ -15,6 +20,18 @@ function Screen({ route }: { route: Route }) {
       return <RecipeView id={route.id} params={route.params} />;
     case 'edit':
       return <RecipeEditor key={route.id} id={route.id} />;
+    case 'cook':
+      return <CookMode key={route.id} id={route.id} params={new URLSearchParams(location.hash.split('?')[1] ?? '')} />;
+    case 'finish':
+      return <FinishLog key={route.id} id={route.id} params={route.params} />;
+    case 'log':
+      return <LogScreen />;
+    case 'logEntry':
+      return <LogEntryView key={route.id} id={route.id} />;
+    case 'settings':
+      return <SettingsScreen />;
+    case 'timers':
+      return <TimersScreen />;
     case 'new':
       return <RecipeEditor key="new" />;
     default:
