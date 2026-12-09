@@ -176,13 +176,24 @@ export async function askPersistence(): Promise<void> {
 
 /* ---------- Settings ---------- */
 
+let settingsWrite: Promise<unknown> = Promise.resolve();
+
+/**
+ * Settings change in memory at once, then the latest whole object is written.
+ * Writes are chained, so two quick changes can never overwrite each other.
+ */
+function persistSettings(): Promise<void> {
+  const run = settingsWrite
+    .catch(() => undefined)
+    .then(() => store().setMeta('settings', state.settings));
+  settingsWrite = run;
+  return run;
+}
+
 export async function updateSettings(patch: Partial<Settings>): Promise<Result> {
-  const next = { ...state.settings, ...patch };
-  return attempt(async () => {
-    await store().setMeta('settings', next);
-    set({ settings: next });
-    if (patch.theme) applyTheme(patch.theme);
-  });
+  set({ settings: { ...state.settings, ...patch } });
+  if (patch.theme) applyTheme(patch.theme);
+  return attempt(persistSettings);
 }
 
 let mediaListener: ((e: MediaQueryListEvent) => void) | undefined;
@@ -211,9 +222,8 @@ export function applyTheme(pref: ThemePref): void {
 }
 
 async function markChanged() {
-  const s = { ...state.settings, lastChangeAt: clock.now() };
-  await store().setMeta('settings', s);
-  set({ settings: s });
+  set({ settings: { ...state.settings, lastChangeAt: clock.now() } });
+  await persistSettings();
 }
 
 /* ---------- Recipes ---------- */

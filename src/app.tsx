@@ -21,7 +21,13 @@ function Screen({ route }: { route: Route }) {
     case 'edit':
       return <RecipeEditor key={route.id} id={route.id} />;
     case 'cook':
-      return <CookMode key={route.id} id={route.id} params={new URLSearchParams(location.hash.split('?')[1] ?? '')} />;
+      return (
+        <CookMode
+          key={route.id}
+          id={route.id}
+          params={new URLSearchParams(location.hash.split('?')[1] ?? '')}
+        />
+      );
     case 'finish':
       return <FinishLog key={route.id} id={route.id} params={route.params} />;
     case 'log':

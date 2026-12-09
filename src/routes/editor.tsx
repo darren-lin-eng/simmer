@@ -61,14 +61,28 @@ export function RecipeEditor({ id }: { id?: string }) {
   }, [draftKey]);
 
   // Autosave a draft shortly after every change, so a phone call does not lose edits.
+  // If the app is hidden first (a call, switching apps), the pending draft is written at once.
   useEffect(() => {
     if (!loaded || !dirty.current) return;
-    const t = setTimeout(() => {
+    let pending = true;
+    const write = () => {
+      if (!pending) return;
+      pending = false;
       store()
         .putDraft(draftKey, ed, Date.now())
         .catch(() => setSaveError('Could not keep a draft. Your edits are still on this screen.'));
-    }, 400);
-    return () => clearTimeout(t);
+    };
+    const t = setTimeout(write, 400);
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') write();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', write);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', write);
+    };
   }, [ed, loaded, draftKey]);
 
   if (id && !recipe) return <NotFound />;

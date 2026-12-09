@@ -57,8 +57,29 @@ test('editor rejects ranges and missing titles with clear messages', async ({ pa
 test('edit, then draft survives a reload and can be discarded', async ({ page }) => {
   await openApp(page, '#/recipes/sample-steamed-rice');
   await page.getByRole('link', { name: 'Edit' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Edit recipe' })).toBeFocused();
   await page.getByLabel('Title').fill('Steamed rice, edited');
-  await page.waitForTimeout(700);
+  // Wait until the autosaved draft is in IndexedDB, then reload as if the app had been closed.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise((r) => {
+            const q = indexedDB.open('kitchen-card');
+            q.onsuccess = () => {
+              const g = q.result
+                .transaction('drafts')
+                .objectStore('drafts')
+                .get('recipe:sample-steamed-rice');
+              g.onsuccess = () => {
+                r((g.result as { value?: { title?: string } } | undefined)?.value?.title ?? null);
+                q.result.close();
+              };
+            };
+          }),
+      ),
+    )
+    .toBe('Steamed rice, edited');
   await page.reload();
   await expect(page.getByLabel('Title')).toHaveValue('Steamed rice, edited');
   await expect(page.getByText(/Unsaved edits from/)).toBeVisible();
@@ -105,6 +126,8 @@ test('scale, sublinear marker, extreme note and units', async ({ page }) => {
 test('search is accent-insensitive and filters live in the URL', async ({ page }) => {
   await createRecipe(page);
   await page.getByRole('link', { name: 'Recipes', exact: true }).first().click();
+  // The app moves focus to the new screen's heading one frame after navigation; type after that.
+  await expect(page.getByRole('heading', { level: 1, name: 'Recipes' })).toBeFocused();
   await page.getByLabel('Search').fill('creme');
   await expect(page.locator('.recipe-list li')).toHaveCount(1);
   await expect(page.getByText('1 of 4 recipes')).toBeVisible();
