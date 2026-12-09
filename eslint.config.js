@@ -34,9 +34,9 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'tests/**/*.mjs'],
     languageOptions: {
-      globals: { URL: 'readonly', Buffer: 'readonly' },
+      globals: { URL: 'readonly', Buffer: 'readonly', localStorage: 'readonly' },
     },
   },
 );

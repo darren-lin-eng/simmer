@@ -144,3 +144,16 @@ describe('scaling', () => {
     expect(defaultScaling('salted butter')).toBe('linear');
   });
 });
+
+import { unitText } from '../../src/lib/units';
+describe('unitText', () => {
+  it('pluralizes counted units only', () => {
+    expect(unitText('clove', '2')).toBe('cloves');
+    expect(unitText('clove', '1')).toBe('clove');
+    expect(unitText('cup', '½')).toBe('cup');
+    expect(unitText('cup', '1½')).toBe('cups');
+    expect(unitText('cup', '12')).toBe('cups');
+    expect(unitText('tbsp', '3')).toBe('tbsp');
+    expect(unitText('g', '200')).toBe('g');
+  });
+});

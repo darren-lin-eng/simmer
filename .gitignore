@@ -4,3 +4,4 @@ test-results
 playwright-report
 .lighthouse
 *.log
+tests/e2e/shots

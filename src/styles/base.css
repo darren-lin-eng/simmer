@@ -132,7 +132,7 @@ a:hover {
 
 /* Fractions drawn from Plex Mono digits so every number uses one face. */
 .frac {
-  font-size: 0.72em;
+  font-size: 0.8em;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -706,4 +706,8 @@ h2.section {
     outline: 6px solid Highlight;
     outline-offset: -6px;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }

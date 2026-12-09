@@ -4,11 +4,19 @@ import { Shell } from './ui/shell';
 import { useRoute, type Route } from './ui/router';
 import { RecipesIndex } from './routes/recipes';
 import { NotFound } from './routes/notfound';
+import { RecipeView } from './routes/recipe';
+import { RecipeEditor } from './routes/editor';
 
 function Screen({ route }: { route: Route }) {
   switch (route.name) {
     case 'recipes':
       return <RecipesIndex params={route.params} />;
+    case 'recipe':
+      return <RecipeView id={route.id} params={route.params} />;
+    case 'edit':
+      return <RecipeEditor key={route.id} id={route.id} />;
+    case 'new':
+      return <RecipeEditor key="new" />;
     default:
       return <NotFound />;
   }

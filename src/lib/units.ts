@@ -82,7 +82,8 @@ export type Converted = {
  */
 export function convertQty(qty: number, unit: string | undefined, system: UnitSystem): Converted {
   const u = normalizeUnit(unit);
-  const from = `${formatQty(qty, u)}\u00a0${u ?? ''}`.trim();
+  const shown = formatQty(qty, u);
+  const from = `${shown}\u00a0${u ? unitText(u, shown) : ''}`.trim();
   if (system === 'metric') {
     if (u === 'oz') return { qty: qty * GRAMS_PER_OZ, unit: 'g', from };
     if (u === 'fl oz') return { qty: qty * ML_PER_FL_OZ, unit: 'ml', from };
@@ -125,4 +126,33 @@ export function convertTemperatures(
     return match;
   });
   return { text: out, count };
+}
+
+const COUNT_PLURALS: Record<string, string> = {
+  clove: 'cloves',
+  cup: 'cups',
+  tin: 'tins',
+  can: 'cans',
+  bunch: 'bunches',
+  sprig: 'sprigs',
+  slice: 'slices',
+  stick: 'sticks',
+  handful: 'handfuls',
+  pinch: 'pinches',
+  sheet: 'sheets',
+  head: 'heads',
+  stalk: 'stalks',
+  piece: 'pieces',
+  packet: 'packets',
+  jar: 'jars',
+  rasher: 'rashers',
+};
+
+/** "2 cloves", "1 clove", "½ cup". Abbreviations such as g, tbsp and oz never change. */
+export function unitText(unit: string, formattedQty: string): string {
+  const plural = COUNT_PLURALS[unit.toLowerCase()];
+  if (!plural) return unit;
+  // "1" and a bare fraction such as "½" are singular; "1½", "2" and "12" are plural.
+  const singular = formattedQty === '1' || !/^\d/.test(formattedQty);
+  return singular ? unit : plural;
 }
