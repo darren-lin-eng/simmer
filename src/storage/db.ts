@@ -45,12 +45,26 @@ export function toStorageError(e: unknown): StorageError {
 }
 
 export type PhotoRecord = { id: string; blob: Blob };
+
+/**
+ * Photos are stored as bytes plus a MIME type, not as Blob objects: some WebKit builds
+ * (and older iOS versions) abort IndexedDB transactions that hold Blobs.
+ */
+type StoredPhoto = { id: string; type: string; data: ArrayBuffer };
+
+async function toStored(p: PhotoRecord): Promise<StoredPhoto> {
+  return { id: p.id, type: p.blob.type || 'image/jpeg', data: await p.blob.arrayBuffer() };
+}
+
+function fromStored(p: StoredPhoto): PhotoRecord {
+  return { id: p.id, blob: new Blob([p.data], { type: p.type }) };
+}
 export type MetaValue = string | number | boolean | null | Record<string, unknown>;
 
 interface KitchenDB extends DBSchema {
   recipes: { key: string; value: Recipe };
   log: { key: string; value: LogEntry; indexes: { recipeId: string } };
-  photos: { key: string; value: PhotoRecord };
+  photos: { key: string; value: StoredPhoto };
   timers: { key: string; value: TimerState };
   meta: { key: string; value: { key: string; value: unknown } };
   drafts: { key: string; value: { key: string; value: unknown; savedAt: number } };
@@ -151,9 +165,12 @@ export async function openStore(name = DB_NAME): Promise<Store> {
     log: () => run(async () => validated(await db.getAll('log'), (v) => validateLogEntry(v))),
     putLog: (e, photo) =>
       run(async () => {
+        // Read the bytes before the transaction opens: awaiting anything else inside it would commit it early.
+        const stored =
+          photo && e.photoId ? await toStored({ id: e.photoId, blob: photo }) : undefined;
         const tx = db.transaction(['log', 'photos'], 'readwrite');
         const prev = await tx.objectStore('log').get(e.id);
-        if (photo && e.photoId) await tx.objectStore('photos').put({ id: e.photoId, blob: photo });
+        if (stored) await tx.objectStore('photos').put(stored);
         if (prev?.photoId && prev.photoId !== e.photoId) {
           await tx.objectStore('photos').delete(prev.photoId);
         }
@@ -168,8 +185,12 @@ export async function openStore(name = DB_NAME): Promise<Store> {
         await tx.objectStore('log').delete(id);
         await tx.done;
       }),
-    photo: (id) => run(async () => (await db.get('photos', id))?.blob),
-    photos: () => run(() => db.getAll('photos')),
+    photo: (id) =>
+      run(async () => {
+        const p = await db.get('photos', id);
+        return p ? fromStored(p).blob : undefined;
+      }),
+    photos: () => run(async () => (await db.getAll('photos')).map(fromStored)),
     timers: () =>
       run(async () => validated(await db.getAll('timers'), (v) => validateTimer(v)).items),
     putTimers: (timers) =>
@@ -192,6 +213,7 @@ export async function openStore(name = DB_NAME): Promise<Store> {
     deleteDraft: (key) => run(() => db.delete('drafts', key)),
     writeAll: (data, replace) =>
       run(async () => {
+        const photos = await Promise.all(data.photos.map(toStored));
         const tx = db.transaction(['recipes', 'log', 'photos'], 'readwrite');
         if (replace) {
           await Promise.all([
@@ -202,7 +224,7 @@ export async function openStore(name = DB_NAME): Promise<Store> {
         }
         for (const r of data.recipes) await tx.objectStore('recipes').put(r);
         for (const l of data.log) await tx.objectStore('log').put(l);
-        for (const p of data.photos) await tx.objectStore('photos').put(p);
+        for (const p of photos) await tx.objectStore('photos').put(p);
         await tx.done;
       }),
     clearAll: () =>
