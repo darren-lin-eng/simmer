@@ -22,6 +22,9 @@ async function createRecipe(page: Page) {
   await page.locator('.ed-step textarea').first().fill('Warm the ');
   await page.getByLabel('Insert ingredient').first().selectOption('double cream');
   await expect(page.locator('.ed-step textarea').first()).toHaveValue('Warm the [[double cream]]');
+  // Inserting places the caret one frame later; a person types long after that.
+  await expect(page.locator('.ed-step textarea').first()).toBeFocused();
+  await page.waitForTimeout(50);
   await page.locator('.ed-step textarea').first().press('End');
   await page.locator('.ed-step textarea').first().pressSequentially(' with the salt to 80°C.');
   await page.getByRole('button', { name: 'Add timer' }).first().click();

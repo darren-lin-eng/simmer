@@ -129,11 +129,13 @@ export function RecipeEditor({ id }: { id?: string }) {
     const step = ed.steps.find((s) => s.id === stepId);
     if (!step) return;
     const token = `[[${name}]]`;
-    const start = ta?.selectionStart ?? step.text.length;
-    const end = ta?.selectionEnd ?? step.text.length;
-    const before = step.text.slice(0, start);
+    // Read the box itself, not the last render: text typed a moment ago may not be in state yet.
+    const current = ta?.value ?? step.text;
+    const start = ta?.selectionStart ?? current.length;
+    const end = ta?.selectionEnd ?? current.length;
+    const before = current.slice(0, start);
     const pad = before && !/\s$/.test(before) ? ' ' : '';
-    const text = before + pad + token + step.text.slice(end);
+    const text = before + pad + token + current.slice(end);
     setStep(stepId, { text });
     requestAnimationFrame(() => {
       if (!ta) return;
