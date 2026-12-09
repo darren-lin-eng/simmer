@@ -39,7 +39,7 @@ src/
   state/     store.ts, app state and every action (writes to storage before memory)
   ui/        shell, router, docked timer strip, alarm sound, wake lock, dialog, icons
   routes/    one file per screen
-  styles/    tokens.css (the Citrus grove palette), fonts, base, screens, print
+  styles/    tokens.css (the Aero palette), fonts, base, screens, aero.css (glass, gloss, bubbles), print
   data/      the three sample recipes
 scripts/     icon generation, Playwright browser install, Lighthouse
 tests/unit   Vitest
@@ -57,7 +57,7 @@ Build and test only:
 
 - `vite`, `@preact/preset-vite`: bundling and the dev server.
 - `vite-plugin-pwa` (+ `workbox-window`): generates the precaching service worker and the update prompt.
-- `@fontsource-variable/newsreader`, `@fontsource/ibm-plex-mono`: self-hosted font files, so there is no runtime font request.
+- `@fontsource-variable/nunito`: the self-hosted rounded sans used everywhere, so there is no runtime font request.
 - `typescript`, `eslint`, `@eslint/js`, `typescript-eslint`, `prettier`: types and code quality.
 - `vitest`, `fake-indexeddb`: unit tests, including the storage module.
 - `@playwright/test`, `@axe-core/playwright`: end-to-end tests in WebKit and Chromium, plus accessibility checks.

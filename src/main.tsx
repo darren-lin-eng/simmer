@@ -7,6 +7,7 @@ import './styles/screens.css';
 import './styles/cook.css';
 import './styles/log.css';
 import './styles/settings.css';
+import './styles/aero.css';
 import './styles/print.css';
 import { App } from './app';
 import { init } from './state/store';

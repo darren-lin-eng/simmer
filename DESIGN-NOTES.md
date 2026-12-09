@@ -2,7 +2,15 @@
 
 For the owner only. Never shown in the app.
 
-## Direction
+## Direction (current): Aero
+
+On request, the look changed to Frutiger Aero: a sky-to-grass gradient, frosted glass panels, glossy pill buttons, floating bubbles, a glossy green orb for step numbers, and Nunito (a rounded humanist sans) for everything. This deliberately overrides the original brief's banned list (gradients, glass, big radii, shadows, blue). Structure and behaviour are unchanged. The visual layer lives in `src/styles/aero.css` plus the tokens.
+
+Kept from before: every text and background pair passes contrast (axe clean in both themes; white on the green button is 5.1:1, blue accent 6.4:1), there is a calm option under reduced motion (no drifting bubbles, no pulsing), and forced colours drop the gradients.
+
+The rubric below was scored against the earlier "Citrus grove" card-file design and has not been rescored for Aero.
+
+## Direction (earlier): Citrus grove
 
 A kitchen card file crossed with a technical manual: lemon paper, olive-brown ink, hairline rules, an orange primary accent and a leaf-green second accent. Directions considered and set aside:
 

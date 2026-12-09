@@ -1,32 +1,54 @@
-/* Citrus grove. Roles are named by job, never by hue. Light is the default theme. */
+/* Aero: sky, water and fresh grass. Glossy controls on frosted glass. Roles are named by job. */
 :root {
-  --paper: #fff1b8;
-  --paper-raised: #fffbe0;
-  --paper-press: #f7e59a;
-  --ink: #2b2100;
-  --ink-muted: #62531a;
-  --rule: #e3d27a;
-  --rule-strong: #b9a74a;
-  --accent: #b7390a;
-  --accent-press: #93300a;
-  --accent-2: #2f6e0f;
-  --on-accent: #fffbe0;
-  --signal-ok: #2f6b3f;
-  --signal-warn: #7a4f00;
-  --signal-err: #a31d1d;
+  /* Solid surfaces (bars, sheets) and the sky behind everything. */
+  --paper: #e8f7ff;
+  --paper-raised: #ffffff;
+  --paper-press: #d3eefc;
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.82);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --sky: linear-gradient(180deg, #8fd6ff 0%, #c9efff 38%, #eefaff 62%, #d9f6c4 100%);
+
+  --ink: #0b2b45;
+  --ink-muted: #36586f;
+  --rule: #b6d9ec;
+  --rule-strong: #6fa9cc;
+
+  /* Blue: focus, links, running timers. Green "go": primary actions. Leaf: quantities, step numerals. */
+  --accent: #0a5cbd;
+  --accent-press: #08489a;
+  --accent-2: #17762a;
+  --on-accent: #ffffff;
+  --go-top: #4cbf3e;
+  --go-mid: #1b8027;
+  --go-bottom: #0f5f18;
+  --on-go: #ffffff;
+  --signal-ok: #17762a;
+  --signal-warn: #8a4b00;
+  --signal-err: #b3122a;
   color-scheme: light;
 
-  --font-display: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, 'Courier New', monospace;
+  --font-display: 'Nunito', 'Nunito Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-display);
 
-  --radius: 2px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --pill: 999px;
   --border: 1px solid var(--rule);
-  --shadow: none;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 6px 18px rgb(10 70 120 / 0.14);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 10px 28px rgb(10 70 120 / 0.2);
+  --gloss: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.85) 0%,
+    rgb(255 255 255 / 0.15) 52%,
+    rgb(255 255 255 / 0) 53%
+  );
 
   --dur-fast: 120ms;
   --dur: 220ms;
   --dur-slow: 480ms;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --s-1: 0.25rem;
   --s-2: 0.5rem;
@@ -38,47 +60,65 @@
   --s-16: 4rem;
   --s-24: 6rem;
 
-  /* Type scale. Metadata is 0.75rem; the recipe title is at least four times that. */
-  --t-meta: 0.75rem;
-  --t-small: 0.875rem;
+  --t-meta: 0.8125rem;
+  --t-small: 0.9375rem;
   --t-body: 1.0625rem;
   --t-lead: 1.25rem;
   --t-h2: 1.375rem;
   --t-h1: 2.25rem;
-  --t-title: clamp(3rem, 9vw, 4.25rem);
+  --t-title: clamp(2.6rem, 9vw, 3.75rem);
 
   --tap: 44px;
-  --nav-h: 3.5rem;
+  --nav-h: 3.75rem;
   --measure: 66ch;
 }
 
 :root[data-theme='dark'] {
-  --paper: #1f1a05;
-  --paper-raised: #2a2408;
-  --paper-press: #363011;
-  --ink: #fff1b8;
-  --ink-muted: #cbbd72;
-  --rule: #4a4210;
-  --rule-strong: #776a24;
-  --accent: #ff8a3d;
-  --accent-press: #ffa465;
-  --accent-2: #a6e04f;
-  --on-accent: #1f1a05;
-  --signal-ok: #6fcf8b;
-  --signal-warn: #e0b04a;
-  --signal-err: #f27b7b;
+  --paper: #04233d;
+  --paper-raised: #0b3556;
+  --paper-press: #124770;
+  --glass: rgb(120 200 255 / 0.1);
+  --glass-strong: rgb(16 64 102 / 0.86);
+  --glass-edge: rgb(160 220 255 / 0.28);
+  --sky: linear-gradient(180deg, #021426 0%, #04294a 45%, #063b5e 75%, #0a3d33 100%);
+
+  --ink: #e6f6ff;
+  --ink-muted: #a9cbe3;
+  --rule: #1f5179;
+  --rule-strong: #4a86b2;
+
+  --accent: #6ccfff;
+  --accent-press: #9be0ff;
+  --accent-2: #93e66d;
+  --on-accent: #022036;
+  --go-top: #8ff07a;
+  --go-mid: #4cc957;
+  --go-bottom: #279235;
+  --on-go: #04210a;
+  --signal-ok: #8be6a0;
+  --signal-warn: #ffc45c;
+  --signal-err: #ff8f9c;
   color-scheme: dark;
+
+  --shadow: 0 1px 0 rgb(180 230 255 / 0.18) inset, 0 8px 22px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 1px 0 rgb(180 230 255 / 0.22) inset, 0 12px 30px rgb(0 0 0 / 0.45);
+  --gloss: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.45) 0%,
+    rgb(255 255 255 / 0.08) 52%,
+    rgb(255 255 255 / 0) 53%
+  );
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --ink-muted: #3f3404;
-    --rule: #8f7d22;
-    --rule-strong: #5c4f10;
+    --ink-muted: #1f3d52;
+    --rule: #5f97bb;
+    --glass: rgb(255 255 255 / 0.92);
   }
   :root[data-theme='dark'] {
-    --ink-muted: #f1e3a0;
-    --rule: #9a8a35;
-    --rule-strong: #c9b85c;
+    --ink-muted: #d6ecfa;
+    --rule: #6aa5cf;
+    --glass: rgb(6 40 66 / 0.95);
   }
 }

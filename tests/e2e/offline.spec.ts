@@ -25,11 +25,10 @@ test('works offline after the first load', async ({ page, context, browserName }
   await expect(page.getByRole('heading', { level: 1, name: 'Recipes' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Steamed rice/ })).toBeVisible();
   const fonts = await page.evaluate(async () => {
-    const a = await document.fonts.load('16px Newsreader', 'Rice');
-    const b = await document.fonts.load('16px "IBM Plex Mono"', '12');
-    return [...a, ...b].map((f) => `${f.family} ${f.weight} ${f.status}`);
+    const a = await document.fonts.load('16px Nunito', 'Rice 12');
+    return [...a].map((f) => `${f.family} ${f.weight} ${f.status}`);
   });
-  expect(fonts).toEqual(['Newsreader 200 800 loaded', 'IBM Plex Mono 400 loaded']);
+  expect(fonts).toEqual(['Nunito 200 1000 loaded']);
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });

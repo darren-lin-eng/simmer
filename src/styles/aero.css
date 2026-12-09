@@ -1,0 +1,724 @@
+/*
+ * Aero layer. Loaded after every screen stylesheet: sky gradient, floating bubbles,
+ * frosted glass panels, glossy pill controls. Layout and behaviour live in the other files.
+ */
+
+/* ---------- Sky and bubbles ---------- */
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--sky) fixed;
+  background-color: var(--paper);
+  font-weight: 500;
+}
+
+/* Bubbles: drawn with gradients, behind everything, never in the way of a tap. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -10vh -10vw;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.95) 0 6%, rgb(255 255 255 / 0) 7%),
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.05) 0 55%,
+      rgb(255 255 255 / 0.55) 68%,
+      rgb(255 255 255 / 0) 71%
+    );
+  background-size:
+    90px 90px,
+    90px 90px;
+  background-position:
+    8% 78%,
+    8% 78%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 10px rgb(40 140 200 / 0.18));
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 8%) 86% 22% / 64px
+      64px no-repeat,
+    radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.04) 0 55%,
+        rgb(255 255 255 / 0.6) 68%,
+        transparent 71%
+      )
+      86% 22% / 64px 64px no-repeat,
+    radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 8%) 72% 64% / 38px
+      38px no-repeat,
+    radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.04) 0 55%,
+        rgb(255 255 255 / 0.6) 68%,
+        transparent 71%
+      )
+      72% 64% / 38px 38px no-repeat,
+    radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 8%) 22% 34% / 26px
+      26px no-repeat,
+    radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.04) 0 55%,
+        rgb(255 255 255 / 0.6) 68%,
+        transparent 71%
+      )
+      22% 34% / 26px 26px no-repeat,
+    radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 8%) 94% 88% / 120px
+      120px no-repeat,
+    radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.03) 0 55%,
+        rgb(255 255 255 / 0.5) 68%,
+        transparent 71%
+      )
+      94% 88% / 120px 120px no-repeat,
+    /* A soft swoosh of light across the bottom of the sky. */
+    radial-gradient(120% 40% at 10% 105%, rgb(255 255 255 / 0.65), transparent 60%),
+    radial-gradient(90% 30% at 100% 100%, rgb(140 230 120 / 0.35), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+:root[data-theme='dark'] body::before,
+:root[data-theme='dark'] body::after {
+  opacity: 0.35;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3vh);
+  }
+}
+
+/* ---------- Glass window for each screen ---------- */
+
+main {
+  margin: var(--s-3) var(--s-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 768px) {
+  main {
+    margin: var(--s-6) var(--s-6);
+  }
+}
+
+h1,
+.page-head h1 {
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 0 var(--glass-edge);
+}
+
+.recipe-h1 {
+  font-weight: 900;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(
+    180deg,
+    var(--ink) 55%,
+    color-mix(in srgb, var(--accent) 70%, var(--ink))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .recipe-h1 {
+    -webkit-text-fill-color: CanvasText;
+    background: none;
+  }
+}
+
+/* Section headings become small glossy tabs. */
+h2.section {
+  border-bottom: 0;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--pill);
+  background-image: var(--gloss), linear-gradient(180deg, var(--glass-strong), var(--glass));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+}
+
+.label,
+.field > span:first-child,
+.editor .field-label,
+legend {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 750;
+  font-size: var(--t-small);
+}
+
+.meta {
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.back-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Glossy buttons ---------- */
+
+.btn,
+.toggle,
+.strip-toggle,
+.stepper button,
+input[type='file']::file-selector-button {
+  border-radius: var(--pill);
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 80%, transparent);
+  background-color: var(--paper-raised);
+  background-image:
+    var(--gloss),
+    linear-gradient(
+      180deg,
+      var(--glass-strong),
+      color-mix(in srgb, var(--paper-press) 85%, transparent)
+    );
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-weight: 750;
+  transition:
+    transform var(--dur-fast) var(--bounce),
+    box-shadow var(--dur-fast) var(--ease),
+    filter var(--dur-fast) var(--ease);
+}
+
+.btn:hover,
+.toggle:hover {
+  background-color: var(--paper-raised);
+  filter: brightness(1.05) saturate(1.1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn:active,
+.toggle:active,
+.stepper button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 6px rgb(10 60 110 / 0.25);
+  transition: none;
+}
+
+.btn.primary,
+.btn.primary:hover,
+.btn.primary:active {
+  background-color: var(--go-bottom);
+  background-image:
+    var(--gloss),
+    linear-gradient(180deg, var(--go-top) 0%, var(--go-mid) 55%, var(--go-bottom) 100%);
+  border-color: var(--go-bottom);
+  color: var(--on-go);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+}
+
+:root[data-theme='dark'] .btn.primary {
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.btn.quiet,
+.btn.quiet:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  transform: none;
+}
+
+.btn.danger {
+  color: var(--signal-err);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'],
+.stepper button:disabled {
+  opacity: 1;
+  background-image: none;
+  background-color: transparent;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  color: var(--ink-muted);
+}
+
+.toggle[aria-pressed='true'],
+.segmented label:has(input:checked) {
+  background-color: var(--accent);
+  background-image:
+    var(--gloss),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 70%, white),
+      var(--accent) 60%,
+      var(--accent-press)
+    );
+  border-color: var(--accent-press);
+  color: var(--on-accent);
+}
+
+:root[data-theme='dark'] .toggle[aria-pressed='true'],
+:root[data-theme='dark'] .segmented label:has(input:checked) {
+  background-image: var(--gloss), linear-gradient(180deg, #b5ebff, var(--accent) 60%, #3aa9e0);
+}
+
+.toggle.tag {
+  font-weight: 750;
+}
+
+.toggle.tag[aria-pressed='true'] {
+  color: var(--on-accent);
+}
+
+/* ---------- Inputs ---------- */
+
+input[type='text'],
+input[type='search'],
+input[type='number'],
+input[type='date'],
+input:not([type]),
+textarea,
+select {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--glass-strong);
+  box-shadow: inset 0 2px 4px rgb(10 60 110 / 0.12);
+  font-weight: 600;
+}
+
+input[type='search'] {
+  border-radius: var(--pill);
+  padding-left: var(--s-4);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow:
+    inset 0 2px 4px rgb(10 60 110 / 0.12),
+    0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:focus-visible {
+  outline-width: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.segmented,
+.stepper {
+  border-radius: var(--pill);
+  overflow: hidden;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--rule-strong) 80%, transparent);
+}
+
+.segmented label {
+  font-weight: 700;
+}
+
+.stepper button {
+  border: 0;
+  box-shadow: none;
+}
+
+.stepper output {
+  font-weight: 850;
+}
+
+/* ---------- Lists as bubbles ---------- */
+
+.count {
+  border-bottom: 0;
+}
+
+.recipe-list {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.recipe-list li {
+  border: 0;
+  contain-intrinsic-size: auto 6rem;
+}
+
+.recipe-list a {
+  padding: var(--s-3) var(--s-4);
+  border-radius: 20px;
+  background-image: var(--gloss), linear-gradient(180deg, var(--glass-strong), var(--glass));
+  background-size:
+    100% 70%,
+    100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-weight: 500;
+  transition:
+    transform var(--dur) var(--bounce),
+    box-shadow var(--dur) var(--ease);
+}
+
+.recipe-list a:hover {
+  background-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.recipe-list a:active {
+  background-color: transparent;
+  transform: scale(0.99);
+}
+
+.recipe-title {
+  font-weight: 850;
+}
+
+.label.sample {
+  border: 0;
+  border-radius: var(--pill);
+  padding: 0.05rem 0.55rem;
+  background-image: var(--gloss), linear-gradient(180deg, #9fe7ff, #3fb6e8);
+  color: #032c44;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.tags {
+  font-weight: 750;
+}
+
+.reminder,
+.empty,
+.notice-line {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+  background: var(--glass-strong);
+}
+
+.empty {
+  border-style: dashed;
+  border-color: var(--rule-strong);
+}
+
+/* ---------- Recipe ---------- */
+
+.ing {
+  border-bottom: 1px dashed var(--rule);
+}
+
+.ing-qty,
+.ing-unit {
+  font-weight: 850;
+}
+
+.step {
+  border-bottom: 1px dashed var(--rule);
+  align-items: start;
+}
+
+/* Step numbers sit in small glossy green orbs. */
+.step-n {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: var(--t-lead);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+  background-color: var(--go-bottom);
+  background-image:
+    radial-gradient(circle at 26% 20%, rgb(255 255 255 / 0.85) 0 6%, transparent 14%),
+    radial-gradient(ellipse 60% 30% at 50% 12%, rgb(255 255 255 / 0.4), transparent 70%),
+    radial-gradient(circle at 50% 120%, var(--go-top), var(--go-mid) 55%, var(--go-bottom));
+  box-shadow: 0 3px 8px rgb(20 100 40 / 0.35);
+}
+
+:root[data-theme='dark'] .step-n {
+  color: #04210a;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+.warn-line,
+.scale-notes p {
+  border-left-width: 4px;
+  border-radius: 4px;
+  padding: var(--s-1) var(--s-3);
+  background: var(--glass-strong);
+}
+
+/* ---------- Dialogs ---------- */
+
+dialog.sheet {
+  border-radius: 24px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: var(--shadow-lift);
+}
+
+dialog.sheet::backdrop {
+  background: rgb(4 40 70 / 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.error-summary {
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+}
+
+/* ---------- Bottom bar, strip and alarm ---------- */
+
+.bottom {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border-top: 1px solid var(--glass-edge);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -6px 24px rgb(10 70 120 / 0.16);
+}
+
+.nav {
+  padding: var(--s-1) var(--s-2);
+  gap: var(--s-2);
+}
+
+.nav a {
+  border-radius: var(--pill);
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.nav a[aria-current='page'] {
+  text-decoration: none;
+  color: var(--on-accent);
+  background-color: var(--accent);
+  background-image:
+    var(--gloss),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 70%, white),
+      var(--accent) 60%,
+      var(--accent-press)
+    );
+  box-shadow: var(--shadow);
+}
+
+.nav a:active {
+  background-color: var(--paper-press);
+}
+
+.strip {
+  border-bottom: 1px solid var(--rule);
+  font-weight: 700;
+}
+
+.strip-item .clock {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.strip-toggle {
+  margin: var(--s-1);
+  min-height: calc(var(--tap) - 8px);
+}
+
+.alarm-bar .btn {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:
+      var(--shadow),
+      0 0 0 8px color-mix(in srgb, var(--go-mid) 30%, transparent);
+  }
+}
+
+.update-bar,
+.notice {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- Timers ---------- */
+
+.board {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.board > li {
+  border: 0;
+}
+
+.timer {
+  padding: var(--s-4);
+  border-radius: 22px;
+  background-image: var(--gloss), linear-gradient(180deg, var(--glass-strong), var(--glass));
+  background-size:
+    100% 60%,
+    100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow);
+}
+
+.timer-clock {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-shadow: 0 2px 0 var(--glass-edge);
+}
+
+.timer.is-ringing {
+  border: 2px solid var(--go-mid);
+  padding-left: var(--s-4);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+input.big-num {
+  font-weight: 900;
+  border-radius: 18px;
+}
+
+.app.is-flashing {
+  animation: none;
+  box-shadow: inset 0 0 0 8px var(--accent);
+}
+
+/* ---------- Cooking mode ---------- */
+
+/* The step number becomes a big glossy green bubble. */
+.cook-num {
+  display: grid;
+  place-items: center;
+  width: clamp(4rem, 19vw, 6.5rem);
+  height: clamp(4rem, 19vw, 6.5rem);
+  border-radius: 50%;
+  font-size: clamp(2.25rem, 11vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 2px rgb(0 0 0 / 0.3);
+  background-color: var(--go-bottom);
+  background-image:
+    radial-gradient(circle at 34% 26%, rgb(255 255 255 / 0.95) 0 9%, rgb(255 255 255 / 0) 26%),
+    radial-gradient(ellipse 70% 40% at 50% 18%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(circle at 50% 115%, var(--go-top), var(--go-mid) 55%, var(--go-bottom));
+  box-shadow:
+    0 10px 24px rgb(20 110 40 / 0.35),
+    inset 0 -6px 12px rgb(0 60 10 / 0.25);
+}
+
+:root[data-theme='dark'] .cook-num {
+  color: #04210a;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+.cook-text {
+  font-weight: 650;
+}
+
+.cook-bottom {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border-top: 1px solid var(--glass-edge);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -6px 24px rgb(10 70 120 / 0.16);
+}
+
+.cook-note {
+  border-radius: var(--radius-sm);
+  background: var(--glass-strong);
+}
+
+/* ---------- Log and notes ---------- */
+
+.log-row,
+.note {
+  border-radius: 18px;
+}
+
+.finish-preview,
+.entry-photo img,
+.entry-photo {
+  border-radius: 18px;
+}
+
+/* ---------- Motion and system settings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .alarm-bar .btn,
+  .timer.is-ringing {
+    animation: none;
+  }
+  .btn:hover,
+  .toggle:hover,
+  .recipe-list a:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body::before,
+  body::after {
+    display: none;
+  }
+  main,
+  .recipe-list a,
+  .timer,
+  .bottom,
+  .cook-bottom {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .btn,
+  .toggle,
+  .step-n,
+  .cook-num {
+    background: ButtonFace;
+    color: ButtonText;
+    forced-color-adjust: none;
+    text-shadow: none;
+  }
+}

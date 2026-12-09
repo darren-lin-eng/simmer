@@ -1,8 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#fff1b8"/>
-  <rect x="96" y="136.0" width="320.0" height="34.0" fill="#b7390a"/>
-  <rect x="96" y="210.0" width="198.4" height="22.0" fill="#2b2100"/>
-  <rect x="96" y="272.0" width="320.0" height="6.0" fill="#c9b356"/>
-  <rect x="96" y="322.0" width="320.0" height="6.0" fill="#c9b356"/>
-  <rect x="96" y="372.0" width="320.0" height="6.0" fill="#c9b356"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5cc4ff"/>
+      <stop offset="0.55" stop-color="#bfeaff"/>
+      <stop offset="1" stop-color="#d4f7b8"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.5" cy="1.1" r="1.05">
+      <stop offset="0" stop-color="#8ff07a"/>
+      <stop offset="0.55" stop-color="#2fa83a"/>
+      <stop offset="1" stop-color="#0f5f18"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="bub" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="0.92" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <ellipse cx="256" cy="403" rx="120" ry="18" fill="#0a4a7a" opacity="0.18"/>
+  <circle cx="256" cy="256" r="150" fill="url(#orb)"/>
+  <path d="M 256 343.4 C 161.76 264.74, 220.66 177.34, 267.78 168.60000000000002 C 344.35 212.3, 320.79 299.7, 256 343.4 Z" fill="#ffffff" opacity="0.96"/>
+  <path d="M 256 338 Q 260 246 278 186" stroke="#2fa83a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="256" cy="178" rx="108" ry="60" fill="url(#gloss)"/>
+  <circle cx="403" cy="118" r="33" fill="url(#bub)"/>
+  <circle cx="103" cy="151" r="19.5" fill="url(#bub)"/>
 </svg>

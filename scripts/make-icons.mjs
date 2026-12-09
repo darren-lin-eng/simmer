@@ -8,42 +8,65 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}public/icons/`;
 mkdirSync(out, { recursive: true });
 
-const PAPER = '#fff1b8';
-const INK = '#2b2100';
-const ACCENT = '#b7390a';
-const RULE = '#c9b356';
+const PAPER = '#c9efff';
 
 /**
- * An index card: one heavy orange heading rule, a short olive title stroke,
- * and three hairline rules. `inset` shrinks the motif for the maskable safe zone.
+ * Aero icon: a sky-gradient tile, one glossy green bubble with a white leaf inside,
+ * and two small air bubbles. `inset` shrinks the motif for the maskable safe zone.
  */
 function iconSvg(size, inset = 0) {
   const s = 512;
-  const pad = 96 + inset;
-  const w = s - pad * 2;
-  const x = pad;
-  const unit = w / 320;
-  const y0 = pad + 40 * unit;
-  const line = (y, h, color, width = w) =>
-    `<rect x="${x}" y="${y.toFixed(1)}" width="${width.toFixed(1)}" height="${h.toFixed(1)}" fill="${color}"/>`;
+  const c = 256;
+  const r = 150 - inset * 0.9;
+  const leaf = (k) => {
+    const w = 62 * k;
+    const h = 92 * k;
+    return `M ${c} ${c + h} C ${c - w * 1.6} ${c + h * 0.1}, ${c - w * 0.6} ${c - h * 0.9}, ${c + w * 0.2} ${c - h} C ${c + w * 1.5} ${c - h * 0.5}, ${c + w * 1.1} ${c + h * 0.5}, ${c} ${c + h} Z`;
+  };
+  const k = r / 150;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${s} ${s}">
-  <rect width="${s}" height="${s}" fill="${PAPER}"/>
-  ${line(y0, 34 * unit, ACCENT)}
-  ${line(y0 + 74 * unit, 22 * unit, INK, w * 0.62)}
-  ${line(y0 + 136 * unit, 6 * unit, RULE)}
-  ${line(y0 + 186 * unit, 6 * unit, RULE)}
-  ${line(y0 + 236 * unit, 6 * unit, RULE)}
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5cc4ff"/>
+      <stop offset="0.55" stop-color="#bfeaff"/>
+      <stop offset="1" stop-color="#d4f7b8"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.5" cy="1.1" r="1.05">
+      <stop offset="0" stop-color="#8ff07a"/>
+      <stop offset="0.55" stop-color="#2fa83a"/>
+      <stop offset="1" stop-color="#0f5f18"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="bub" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="0.92" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="${s}" height="${s}" fill="url(#sky)"/>
+  <ellipse cx="${c}" cy="${c + r * 0.98}" rx="${r * 0.8}" ry="${r * 0.12}" fill="#0a4a7a" opacity="0.18"/>
+  <circle cx="${c}" cy="${c}" r="${r}" fill="url(#orb)"/>
+  <path d="${leaf(k * 0.95)}" fill="#ffffff" opacity="0.96"/>
+  <path d="M ${c} ${c + 82 * k} Q ${c + 4 * k} ${c - 10 * k} ${c + 22 * k} ${c - 70 * k}" stroke="#2fa83a" stroke-width="${7 * k}" fill="none" stroke-linecap="round"/>
+  <ellipse cx="${c}" cy="${c - r * 0.52}" rx="${r * 0.72}" ry="${r * 0.4}" fill="url(#gloss)"/>
+  <circle cx="${c + r * 0.98}" cy="${c - r * 0.92}" r="${r * 0.22}" fill="url(#bub)"/>
+  <circle cx="${c - r * 1.02}" cy="${c - r * 0.7}" r="${r * 0.13}" fill="url(#bub)"/>
 </svg>`;
 }
 
-/** Favicon: same card, heavier rules so it reads at 16 px. */
+/** Favicon: the green bubble on sky, simplified for 16 px. */
 function faviconSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="2" fill="${PAPER}"/>
-  <rect x="5" y="6" width="22" height="5" fill="${ACCENT}"/>
-  <rect x="5" y="14" width="13" height="3" fill="${INK}"/>
-  <rect x="5" y="20" width="22" height="2" fill="${RULE}"/>
-  <rect x="5" y="25" width="22" height="2" fill="${RULE}"/>
+  <defs>
+    <radialGradient id="o" cx="0.5" cy="1.1" r="1.05"><stop offset="0" stop-color="#8ff07a"/><stop offset="0.55" stop-color="#2fa83a"/><stop offset="1" stop-color="#0f5f18"/></radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#8fd6ff"/>
+  <circle cx="16" cy="16" r="12" fill="url(#o)"/>
+  <path d="M16 24 C9 19 11 10 17 8 C24 11 22 20 16 24 Z" fill="#ffffff"/>
+  <ellipse cx="16" cy="10" rx="8" ry="4.5" fill="#ffffff" opacity="0.45"/>
 </svg>
 `;
 }

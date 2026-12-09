@@ -19,7 +19,7 @@ function preloadFonts(): Plugin {
       order: 'post',
       handler(html, ctx) {
         if (!ctx.bundle) return html;
-        const wanted = ['newsreader-latin-opsz-normal', 'ibm-plex-mono-latin-400-normal'];
+        const wanted = ['nunito-latin-wght-normal'];
         const tags = Object.keys(ctx.bundle)
           .filter((f) => f.endsWith('.woff2') && wanted.some((w) => f.includes(w)))
           .map((f) => ({
@@ -49,10 +49,10 @@ function notFoundPage(): Plugin {
 <meta name="robots" content="noindex,nofollow"><title>Not found · Kitchen Card</title>
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <style>
-body{margin:0;background:#fff1b8;color:#2b2100;font:1.125rem/1.5 Georgia,serif;padding:3rem 1.25rem}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#8fd6ff,#eefaff 60%,#d9f6c4);color:#0b2b45;font:600 1.125rem/1.5 'Segoe UI',system-ui,sans-serif;padding:3rem 1.25rem}
 main{max-width:36rem}h1{font-size:2.25rem;line-height:1.15;margin:0 0 .75rem}
-a{color:#b7390a;font-weight:600}a:focus-visible{outline:2px solid #b7390a;outline-offset:3px}
-@media (prefers-color-scheme: dark){body{background:#1f1a05;color:#fff1b8}a{color:#ff8a3d}}
+a{color:#0a5cbd;font-weight:800}a:focus-visible{outline:3px solid #0a5cbd;outline-offset:3px}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#021426,#063b5e);color:#e6f6ff}a{color:#6ccfff}}
 </style></head>
 <body><main><h1>No page at this address</h1><p><a href="${base}#/">Go to Recipes</a></p></main></body></html>`;
       this.emitFile({ type: 'asset', fileName: '404.html', source: html });
@@ -87,8 +87,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'any',
-        theme_color: '#fff1b8',
-        background_color: '#fff1b8',
+        theme_color: '#8fd6ff',
+        background_color: '#c9efff',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

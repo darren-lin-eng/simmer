@@ -15,7 +15,7 @@ test('opens in light theme even when the browser prefers dark', async ({ browser
   await page.goto('/#/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(255, 241, 184)');
+  expect(bg).toBe('rgb(232, 247, 255)');
   await ctx.close();
 });
 

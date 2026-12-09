@@ -210,7 +210,7 @@ export function applyTheme(pref: ThemePref): void {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#1f1a05' : '#fff1b8');
+      ?.setAttribute('content', dark ? '#021426' : '#8fd6ff');
   };
   if (mediaListener) mq.removeEventListener('change', mediaListener);
   mediaListener = undefined;
