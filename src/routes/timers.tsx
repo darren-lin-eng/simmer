@@ -168,7 +168,9 @@ function NewTimer() {
 }
 
 function Linked({ timer }: { timer: TimerState }) {
-  const recipe = useApp((s) => (timer.recipeId ? s.recipes.find((r) => r.id === timer.recipeId) : undefined));
+  const recipe = useApp((s) =>
+    timer.recipeId ? s.recipes.find((r) => r.id === timer.recipeId) : undefined,
+  );
   if (!recipe) return null;
   const n = timer.stepId ? recipe.steps.findIndex((s) => s.id === timer.stepId) : -1;
   return (
@@ -183,10 +185,15 @@ export function TimerCard({ timer, compact }: { timer: TimerState; compact?: boo
   const now = useNow();
   const done = timer.status === 'done';
   const ringing = isRinging(timer);
-  const shown = done ? `+${formatClock(overdueMs(timer, now), false)}` : formatClock(remainingMs(timer, now));
+  const shown = done
+    ? `+${formatClock(overdueMs(timer, now), false)}`
+    : formatClock(remainingMs(timer, now));
   const name = timer.label;
   return (
-    <article class={`timer is-${timer.status}${ringing ? ' is-ringing' : ''}${compact ? ' compact' : ''}`} aria-label={`Timer ${name}`}>
+    <article
+      class={`timer is-${timer.status}${ringing ? ' is-ringing' : ''}${compact ? ' compact' : ''}`}
+      aria-label={`Timer ${name}`}
+    >
       <div class="timer-top">
         <p class="timer-label">{name}</p>
         <p class="timer-status label">
@@ -202,7 +209,11 @@ export function TimerCard({ timer, compact }: { timer: TimerState; compact?: boo
           )}
         </p>
       </div>
-      <p class="timer-clock clock" role="timer" aria-label={done ? `${name} done, ${shown} over` : `${name}, ${shown} left`}>
+      <p
+        class="timer-clock clock"
+        role="timer"
+        aria-label={done ? `${name} done, ${shown} over` : `${name}, ${shown} left`}
+      >
         {shown}
         {done && <span class="over"> over</span>}
       </p>

@@ -34,12 +34,21 @@ test('empty board, then start, pause, resume and add time', async ({ page }) => 
 
 test('presets start at once with default labels', async ({ page }) => {
   await openApp(page, '#/timers');
-  await page.getByRole('group', { name: 'Start a preset timer' }).getByRole('button', { name: '5 min' }).click();
-  await page.getByRole('group', { name: 'Start a preset timer' }).getByRole('button', { name: '1 min' }).click();
+  await page
+    .getByRole('group', { name: 'Start a preset timer' })
+    .getByRole('button', { name: '5 min', exact: true })
+    .click();
+  await page
+    .getByRole('group', { name: 'Start a preset timer' })
+    .getByRole('button', { name: '1 min', exact: true })
+    .click();
   await expect(card(page, 'Timer 1')).toBeVisible();
   await expect(card(page, 'Timer 2')).toBeVisible();
   await card(page, 'Timer 1').getByRole('button', { name: 'Delete Timer 1' }).click();
-  await page.getByRole('group', { name: 'Start a preset timer' }).getByRole('button', { name: '1 min' }).click();
+  await page
+    .getByRole('group', { name: 'Start a preset timer' })
+    .getByRole('button', { name: '1 min', exact: true })
+    .click();
   await expect(card(page, 'Timer 1')).toBeVisible();
 });
 
@@ -92,10 +101,30 @@ test('a running timer survives a reload with the right remaining time', async ({
   await expect(t).toHaveText(/^1:5[5-9]$/);
 });
 
-test('a timer that ended while the app was closed shows as done with the true overdue time', async ({ page, context }) => {
+test('a timer that ended while the app was closed shows as done with the true overdue time', async ({
+  page,
+  context,
+}) => {
   await openApp(page, '#/timers');
   await addTimer(page, 'Bread', '0', '1');
-  // Close the page before it ends, wait, then open the app again.
+  // Let the write land (a person takes far longer than this to leave the app), then close it.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise((r) => {
+            const q = indexedDB.open('kitchen-card');
+            q.onsuccess = () => {
+              const g = q.result.transaction('timers').objectStore('timers').count();
+              g.onsuccess = () => {
+                r(g.result);
+                q.result.close();
+              };
+            };
+          }),
+      ),
+    )
+    .toBe(1);
   await page.close();
   const again = await context.newPage();
   await again.waitForTimeout(3000);
@@ -112,14 +141,19 @@ test('long labels wrap and ten timers stay usable', async ({ page }) => {
   const long = 'Slow-roasted shoulder of lamb with garlic, rosemary and anchovy, second tray';
   await addTimer(page, long, '45', '');
   for (let i = 0; i < 10; i++) {
-    await page.getByRole('group', { name: 'Start a preset timer' }).getByRole('button', { name: '30 min' }).click();
+    await page
+      .getByRole('group', { name: 'Start a preset timer' })
+      .getByRole('button', { name: '30 min', exact: true })
+      .click();
   }
   await expect(page.locator('.board > li')).toHaveCount(11);
   const label = card(page, long).locator('.timer-label');
   await expect(label).toHaveText(long);
   const box = await label.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThan(30);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
   expect(overflow).toBe(false);
   await card(page, 'Timer 10').getByRole('button', { name: 'Pause Timer 10' }).click();
   await expect(card(page, 'Timer 10')).toContainText('Paused');
