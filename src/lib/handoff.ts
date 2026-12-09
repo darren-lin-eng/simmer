@@ -4,7 +4,7 @@
  * Clock timer of the same length. The Shortcut receives the length in seconds as text.
  */
 
-export const DEFAULT_SHORTCUT_NAME = 'Kitchen Timer';
+export const DEFAULT_SHORTCUT_NAME = 'Simmer Timer';
 
 /** The URL that runs a Shortcut by name with text input. */
 export function clockShortcutUrl(shortcutName: string, seconds: number): string {

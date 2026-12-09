@@ -15,8 +15,7 @@ function env(over: Partial<SaveEnv> = {}) {
   return { e, calls };
 }
 
-const file = () =>
-  new File(['{}'], 'kitchen-card-backup-2026-11-03.json', { type: 'application/json' });
+const file = () => new File(['{}'], 'simmer-backup-2026-11-03.json', { type: 'application/json' });
 
 afterEach(() => {
   vi.useRealTimers();
@@ -25,10 +24,10 @@ afterEach(() => {
 describe('backupFileName', () => {
   it('uses the local date, zero padded', () => {
     expect(backupFileName(new Date(2026, 10, 3, 23, 59).getTime())).toBe(
-      'kitchen-card-backup-2026-11-03.json',
+      'simmer-backup-2026-11-03.json',
     );
     expect(backupFileName(new Date(2027, 0, 9, 0, 1).getTime())).toBe(
-      'kitchen-card-backup-2027-01-09.json',
+      'simmer-backup-2027-01-09.json',
     );
   });
 });
@@ -38,7 +37,7 @@ describe('saveFile', () => {
     vi.useFakeTimers();
     const { e, calls } = env();
     expect(await saveFile(file(), 'Backup', e)).toBe('downloaded');
-    expect(calls).toEqual(['create', 'download blob:test kitchen-card-backup-2026-11-03.json']);
+    expect(calls).toEqual(['create', 'download blob:test simmer-backup-2026-11-03.json']);
     vi.runAllTimers();
     expect(calls).toContain('revoke blob:test');
   });
@@ -54,8 +53,8 @@ describe('saveFile', () => {
   it('shares when files can be shared', async () => {
     const share = vi.fn(async (_d: ShareData) => {});
     const { e, calls } = env({ canShare: () => true, share });
-    expect(await saveFile(file(), 'Kitchen Card backup', e)).toBe('shared');
-    expect(share.mock.calls[0]?.[0].title).toBe('Kitchen Card backup');
+    expect(await saveFile(file(), 'Simmer backup', e)).toBe('shared');
+    expect(share.mock.calls[0]?.[0].title).toBe('Simmer backup');
     expect(calls).toEqual([]);
   });
 

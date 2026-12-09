@@ -3,11 +3,11 @@ import { clockShortcutUrl, handoffAction, isAppleMobile } from '../../src/lib/ha
 
 describe('iPhone Clock hand-off', () => {
   it('builds the Shortcut URL with seconds as text', () => {
-    expect(clockShortcutUrl('Kitchen Timer', 1200)).toBe(
-      'shortcuts://run-shortcut?name=Kitchen%20Timer&input=text&text=1200',
+    expect(clockShortcutUrl('Simmer Timer', 1200)).toBe(
+      'shortcuts://run-shortcut?name=Simmer%20Timer&input=text&text=1200',
     );
     expect(clockShortcutUrl('  ', 59.6)).toBe(
-      'shortcuts://run-shortcut?name=Kitchen%20Timer&input=text&text=60',
+      'shortcuts://run-shortcut?name=Simmer%20Timer&input=text&text=60',
     );
     expect(clockShortcutUrl('Tea & toast', 0)).toContain(
       'name=Tea%20%26%20toast&input=text&text=1',

@@ -37,7 +37,7 @@ export async function buildBackup(
 ): Promise<Backup> {
   const used = new Set(log.map((l) => l.photoId).filter(Boolean));
   const out: Backup = {
-    app: 'kitchen-card',
+    app: 'simmer',
     schemaVersion: SCHEMA_VERSION,
     exportedAt: now,
     recipes,
@@ -60,7 +60,7 @@ export type ParseResult = { ok: true; backup: Backup } | { ok: false; message: s
 /** Never throws. A file that fails any check is rejected as a whole. */
 export function parseBackup(text: string): ParseResult {
   if (text.length > MAX_IMPORT_BYTES) {
-    return { ok: false, message: 'This file is too large to be a Kitchen Card backup.' };
+    return { ok: false, message: 'This file is too large to be a Simmer backup.' };
   }
   let json: unknown;
   try {
@@ -68,7 +68,7 @@ export function parseBackup(text: string): ParseResult {
   } catch {
     return {
       ok: false,
-      message: 'This file is not a Kitchen Card backup. It could not be read as JSON.',
+      message: 'This file is not a Simmer backup. It could not be read as JSON.',
     };
   }
   try {

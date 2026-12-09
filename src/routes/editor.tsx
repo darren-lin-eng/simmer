@@ -39,7 +39,7 @@ export function RecipeEditor({ id }: { id?: string }) {
   const textareas = useRef(new Map<string, HTMLTextAreaElement>());
   const dirty = useRef(false);
 
-  useTitle(id ? `Edit ${recipe?.title ?? 'recipe'} · Kitchen Card` : 'New recipe · Kitchen Card');
+  useTitle(id ? `Edit ${recipe?.title ?? 'recipe'} · Simmer` : 'New recipe · Simmer');
 
   // Restore an autosaved draft, if there is one.
   useEffect(() => {

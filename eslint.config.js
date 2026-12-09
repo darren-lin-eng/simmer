@@ -10,6 +10,7 @@ export default tseslint.config(
       'playwright-report',
       '.lighthouse',
       'dev-dist',
+      'ios',
     ],
   },
   js.configs.recommended,

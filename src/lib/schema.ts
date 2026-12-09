@@ -278,7 +278,7 @@ export function validateTimer(v: unknown, path = 'timer'): TimerState {
 export type BackupPhoto = { id: string; type: string; data: string };
 
 export type Backup = {
-  app: 'kitchen-card';
+  app: 'simmer';
   schemaVersion: number;
   exportedAt: number;
   recipes: Recipe[];
@@ -299,7 +299,7 @@ export function migrate(data: unknown): Obj {
   if (version > SCHEMA_VERSION) {
     throw new ValidationError(
       'file.schemaVersion',
-      `made by a newer version of Kitchen Card (schema ${version}). Update the app first.`,
+      `made by a newer version of Simmer (schema ${version}). Update the app first.`,
     );
   }
   // Future migrations go here, one version step at a time:
@@ -309,7 +309,10 @@ export function migrate(data: unknown): Obj {
 
 export function validateBackup(data: unknown): Backup {
   const o = migrate(data);
-  if (o.app !== 'kitchen-card') throw new ValidationError('file.app', 'not a Kitchen Card backup');
+  // "kitchen-card" is the app's earlier name; its backups still import.
+  if (o.app !== 'simmer' && o.app !== 'kitchen-card') {
+    throw new ValidationError('file.app', 'not a Simmer backup');
+  }
   const photos = arr(o.photos ?? [], 'file.photos', LIMITS.log).map((p, i) => {
     const po = obj(p, `photos[${i}]`);
     const type = str(po.type, `photos[${i}].type`, 50);
@@ -341,7 +344,7 @@ export function validateBackup(data: unknown): Backup {
     'photos',
   );
   return {
-    app: 'kitchen-card',
+    app: 'simmer',
     schemaVersion: SCHEMA_VERSION,
     exportedAt: num(o.exportedAt, 'file.exportedAt', 0, TIME_MAX),
     recipes,

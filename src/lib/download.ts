@@ -2,11 +2,11 @@
 
 export type SaveOutcome = 'shared' | 'downloaded' | 'cancelled';
 
-/** "kitchen-card-backup-2026-11-03.json", using the phone's local date. */
+/** "simmer-backup-2026-11-03.json", using the phone's local date. */
 export function backupFileName(now: number): string {
   const d = new Date(now);
   const pad = (n: number) => String(n).padStart(2, '0');
-  return `kitchen-card-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  return `simmer-backup-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
 }
 
 export type SaveEnv = {

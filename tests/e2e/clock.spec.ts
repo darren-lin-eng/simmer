@@ -50,7 +50,7 @@ test('confirming the Shortcut starts the Clock timer now and for every later tim
   await startTimer(page, '20');
   await page.getByRole('button', { name: 'It’s set up, start the Clock timer' }).click();
   expect(await opened(page)).toEqual([
-    'shortcuts://run-shortcut?name=Kitchen%20Timer&input=text&text=1200',
+    'shortcuts://run-shortcut?name=Simmer%20Timer&input=text&text=1200',
   ]);
   await expect
     .poll(() => storedSettings(page))
@@ -60,7 +60,7 @@ test('confirming the Shortcut starts the Clock timer now and for every later tim
     .getByRole('button', { name: '5 min', exact: true })
     .click();
   expect((await opened(page)).at(-1)).toBe(
-    'shortcuts://run-shortcut?name=Kitchen%20Timer&input=text&text=300',
+    'shortcuts://run-shortcut?name=Simmer%20Timer&input=text&text=300',
   );
 
   // Cooking-mode step timers hand off too.
@@ -68,7 +68,7 @@ test('confirming the Shortcut starts the Clock timer now and for every later tim
   await page.getByRole('button', { name: 'Start cooking' }).click();
   await page.getByRole('button', { name: 'Start 8:00 · soften onion' }).click();
   expect((await opened(page)).at(-1)).toBe(
-    'shortcuts://run-shortcut?name=Kitchen%20Timer&input=text&text=480',
+    'shortcuts://run-shortcut?name=Simmer%20Timer&input=text&text=480',
   );
 
   // Settings shows it, and turning it off stops the hand-off.

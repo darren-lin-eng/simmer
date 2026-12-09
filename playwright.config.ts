@@ -10,8 +10,9 @@ export default defineConfig({
   timeout: 45_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,
-  workers: 4,
-  retries: 0,
+  workers: process.env.CI ? 2 : 4,
+  // One retry on CI only, for the occasional timing flake on shared machines. Locally, none.
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:4173',

@@ -67,7 +67,7 @@ export function App() {
   if (status === 'error') {
     return (
       <main class="loading" id="main">
-        <h1 class="page-title-plain">Kitchen Card cannot open its storage</h1>
+        <h1 class="page-title-plain">Simmer cannot open its storage</h1>
         <p>{fatal}</p>
         <p>
           <button type="button" class="btn" onClick={() => location.reload()}>

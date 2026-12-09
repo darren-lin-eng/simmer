@@ -40,7 +40,7 @@ export function storedSettings(page: Page): Promise<Record<string, unknown> | un
   return page.evaluate(
     () =>
       new Promise<Record<string, unknown> | undefined>((resolve) => {
-        const req = indexedDB.open('kitchen-card');
+        const req = indexedDB.open('simmer');
         req.onsuccess = () => {
           const get = req.result.transaction('meta').objectStore('meta').get('settings');
           get.onsuccess = () => {

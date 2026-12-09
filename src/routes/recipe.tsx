@@ -65,7 +65,7 @@ export function RecipeView({ id, params }: { id: string; params: URLSearchParams
   const logCount = useApp((s) => s.log.filter((l) => l.recipeId === id).length);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState('');
-  useTitle(recipe ? `${recipe.title} · Kitchen Card` : 'Not found · Kitchen Card');
+  useTitle(recipe ? `${recipe.title} · Simmer` : 'Not found · Simmer');
   if (!recipe) return <NotFound />;
 
   const servings = servingsFromParams(params, recipe);

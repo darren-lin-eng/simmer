@@ -232,3 +232,20 @@ describe('storage', () => {
     globalThis.indexedDB = saved;
   });
 });
+
+describe('backups from the earlier app name', () => {
+  it('imports files tagged kitchen-card and exports as simmer', async () => {
+    const legacy = {
+      app: 'kitchen-card',
+      schemaVersion: 1,
+      exportedAt: 1,
+      recipes: [recipe('old')],
+      log: [],
+      photos: [],
+    };
+    const r = parseBackup(JSON.stringify(legacy));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.backup.app).toBe('simmer');
+    expect((await buildBackup([], [], [], 1)).app).toBe('simmer');
+  });
+});

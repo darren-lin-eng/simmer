@@ -1,73 +1,100 @@
-# Kitchen Card
+# Simmer
 
-A personal recipe archive, multi-timer board and hands-free cooking mode, built as an offline Progressive Web App for an iPhone Home Screen. All data stays on the phone in IndexedDB. There are no accounts, servers, analytics or network calls after the first load.
+A personal recipe archive, multi-timer board and hands-free cooking mode for iPhone. Recipes, the cooking log and photos stay on the phone. There is no account, no server and no analytics.
 
-## Setup (Windows, macOS or Linux)
+Simmer ships two ways from the same code:
+
+- **Native iPhone app (main).** The web app inside a Capacitor shell, built for free on a GitHub-hosted Mac and installed from Windows with Sideloadly or AltStore. Timers ring on a locked phone through local notifications. See [INSTALL.md](INSTALL.md).
+- **Web app (fallback).** The same build works in any browser and can be added to the Home Screen. Without native notifications, a locked phone only rings through the optional iPhone Clock hand-off (Settings, iPhone Clock).
+
+## Develop on Windows
 
 Requires Node 24 LTS or newer.
 
 ```
 npm install
-npm run test:e2e:install   # downloads Playwright's Chromium and WebKit into node_modules
+npm run test:e2e:install   # Playwright's Chromium and WebKit, inside node_modules
 npm run dev                # http://localhost:5173
 ```
+
+Everything except the native-only parts (notifications, keep-awake, the share sheet) runs and is tested in the browser. Those parts switch on only inside the installed app.
 
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Vite dev server. The service worker is off in dev. |
-| `npm run build` | Production build into `dist/`, including the service worker and `404.html`. |
+| `npm run dev` | Vite dev server. |
+| `npm run build` | Production web build into `dist/` (also what the iPhone app packages). |
 | `npm run preview` | Serves `dist/` on http://localhost:4173. |
 | `npm run typecheck` | TypeScript, strict. |
 | `npm run lint` | ESLint and a Prettier check. `npm run format` fixes formatting. |
-| `npm test` | Vitest unit tests (logic and storage, with fake-indexeddb and an injected clock). |
+| `npm test` | Vitest unit tests: logic, storage, notification planning, alarm sound, settings. |
 | `npm run test:e2e` | Builds, then runs Playwright in Chromium and WebKit at 390×844 and Chromium at 768×1024, with axe. Fails on any console error. |
-| `npm run test:e2e:install` | Installs the Playwright browsers inside `node_modules` (nothing global). |
-| `npm run icons` | Regenerates the app icon and favicon PNGs from SVG in `scripts/make-icons.mjs`. |
-| `npm run lighthouse` | With `npm run preview` running, runs Lighthouse (mobile) using Playwright's Chromium. Reports go to `.lighthouse/`. |
+| `npm run test:e2e:install` | Installs the Playwright browsers inside `node_modules`. |
+| `npm run icons` | Redraws the app icon, favicon, iPhone app icon and launch screen from code. |
+| `npm run lighthouse` | With `npm run preview` running, runs Lighthouse (mobile). Reports go to `.lighthouse/`. |
 
-Deploy path: the build uses `/` by default. For a sub-path, set `KC_BASE`, for example `KC_BASE=/kitchen-card/` (see DEPLOY.md).
+## How the iPhone build works
+
+1. Push to `main` on GitHub.
+2. The **iPhone build** workflow (`.github/workflows/ios.yml`) starts a GitHub-hosted Mac, builds the web app, runs `npx cap sync ios`, compiles the Xcode project without signing and uploads **Simmer.ipa** to the run.
+3. Download the `.ipa` from the run's page and install it with Sideloadly or AltStore, which sign it with your free Apple ID. Details in [INSTALL.md](INSTALL.md).
+
+The **Checks** workflow (`.github/workflows/ci.yml`) runs lint, types, unit tests and the browser tests on every push.
+
+The `ios/` folder is the Capacitor Xcode project. It is committed; the web files copied into it and the Swift package links are recreated on the build Mac. On Windows, `npx cap sync ios` cannot create those links (Windows needs Developer Mode for symlinks), which is expected.
 
 ## Structure
 
 ```
 src/
   lib/       pure logic: fractions, units, scaling, search, timer engine, schema + migration,
-             backup, log grouping, editor model, date formatting, image downscaling
-  storage/   db.ts, the only module that touches IndexedDB (errors become human messages)
-  state/     store.ts, app state and every action (writes to storage before memory)
-  ui/        shell, router, docked timer strip, alarm sound, wake lock, dialog, icons
+             backup, log grouping, editor model, settings, timer-notification planning,
+             alarm sound (WAV), iPhone Clock hand-off, image downscaling
+  storage/   db.ts, the only module that touches IndexedDB
+  state/     store.ts, app state and every action
+  native/    the installed app only: notifications, share-sheet export, platform check
+  ui/        shell, router, timer strip, alarm, wake lock, dialog, icons, Clock hand-off
   routes/    one file per screen
-  styles/    tokens.css (the Aero palette), fonts, base, screens, aero.css (glass, gloss, bubbles), print
-  data/      the three sample recipes
-scripts/     icon generation, Playwright browser install, Lighthouse
-tests/unit   Vitest
-tests/e2e    Playwright specs and the axe checks
+  styles/    tokens, fonts, base, screens, aero (the visual layer), print
+ios/         Capacitor Xcode project (Simmer)
+scripts/     icons, Playwright install, Lighthouse
+tests/       unit (Vitest) and e2e (Playwright + axe)
 ```
+
+## Timers and notifications
+
+- Timers store an absolute end time and survive reloads, app switches and the app being closed.
+- In the installed app, every change to the timer board reschedules exactly the running timers as local notifications. Pausing, adding time or deleting a timer cancels or moves its notification; dismissing a finished timer clears its alert. Tapping a notification opens Timers.
+- The notification sound is a generated alarm of up to 30 seconds, written once to the app's `Library/Sounds` folder. If that fails, iOS uses its default sound.
+- Local notifications need no server and work with a free Apple ID. With the ring switch on silent or a Focus on, iOS may keep them quiet.
 
 ## Dependencies
 
 Runtime:
 
-- `preact`: 4 KB component rendering, the smallest mature option.
-- `idb`: a thin promise wrapper over IndexedDB, so storage code reads plainly.
+- `preact`: small component rendering.
+- `idb`: a thin promise wrapper over IndexedDB.
+- `@capacitor/core`, `@capacitor/ios`: the native iPhone shell.
+- `@capacitor/local-notifications`: timer alerts on a locked phone.
+- `@capacitor/filesystem`, `@capacitor/share`: backup export through the iOS share sheet, and the alarm sound file.
+- `@capacitor-community/keep-awake`: keeps the screen on in cooking mode.
 
 Build and test only:
 
-- `vite`, `@preact/preset-vite`: bundling and the dev server.
-- `vite-plugin-pwa` (+ `workbox-window`): generates the precaching service worker and the update prompt.
-- `@fontsource-variable/nunito`: the self-hosted rounded sans used everywhere, so there is no runtime font request.
+- `vite`, `@preact/preset-vite`, `@capacitor/cli`: bundling, dev server, native project sync.
+- `vite-plugin-pwa` (+ `workbox-window`): service worker for the web version.
+- `@fontsource-variable/nunito`: the self-hosted font.
 - `typescript`, `eslint`, `@eslint/js`, `typescript-eslint`, `prettier`: types and code quality.
-- `vitest`, `fake-indexeddb`: unit tests, including the storage module.
-- `@playwright/test`, `@axe-core/playwright`: end-to-end tests in WebKit and Chromium, plus accessibility checks.
-- `sharp`: rasterizes the SVG app icon to PNG.
+- `vitest`, `fake-indexeddb`: unit tests.
+- `@playwright/test`, `@axe-core/playwright`: browser tests and accessibility checks.
+- `sharp`: icon and launch-screen rendering.
 - `lighthouse`: performance and accessibility audit.
 - `@types/node`: types for config files and scripts.
 
 ## Testing notes
 
-- **HTTPS is required for the parts that matter on a phone.** Service workers, Screen Wake Lock and storage persistence only work in a secure context. Opening `http://192.168.x.x:5173` from the phone shows the app, but none of those features run. Test on the phone with a deployed preview URL (DEPLOY.md).
-- Playwright's WebKit on Windows is not iOS Safari. Things that depend on iOS itself (install flow, alarm sound, wake lock, storage eviction, HEIC photos) are listed in the final report under "needs checking on my phone".
-- The offline test and the installability check run in Chromium only. Playwright's WebKit build on Windows does not run service workers reliably.
-- Fallback font metrics (`size-adjust` and the overrides in `src/styles/fonts.css`) were measured with canvas `measureText` against the real faces, so text does not shift when the fonts load.
+- Nothing native can be run on Windows: there is no iOS simulator. Native behaviour is checked on the phone (INSTALL.md lists what to check).
+- Browser tests run as an iPhone user agent for the Clock hand-off; the notification logic is unit-tested.
+- The offline and installability checks run in Chromium only.
+- The web version needs HTTPS for its service worker and wake lock; the native app does not.

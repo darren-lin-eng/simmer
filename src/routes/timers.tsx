@@ -32,8 +32,9 @@ export function SoundState() {
 }
 
 export function TimersScreen() {
-  useTitle('Timers · Kitchen Card');
+  useTitle('Timers · Simmer');
   const timers = useApp((s) => s.timers);
+  const notify = useApp((s) => s.notify);
 
   return (
     <>
@@ -41,6 +42,12 @@ export function TimersScreen() {
         <h1 tabIndex={-1}>Timers</h1>
         <SoundState />
       </header>
+      {notify === 'denied' && (
+        <p class="warn-line" role="status">
+          Notifications are off, so a locked phone will not ring. Turn them on in the iPhone
+          Settings app under Apps, Simmer, Notifications.
+        </p>
+      )}
       <NewTimer />
       <section aria-labelledby="board-h">
         <h2 id="board-h" class="section">

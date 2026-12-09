@@ -68,7 +68,7 @@ test('edit, then draft survives a reload and can be discarded', async ({ page })
       page.evaluate(
         () =>
           new Promise((r) => {
-            const q = indexedDB.open('kitchen-card');
+            const q = indexedDB.open('simmer');
             q.onsuccess = () => {
               const g = q.result
                 .transaction('drafts')

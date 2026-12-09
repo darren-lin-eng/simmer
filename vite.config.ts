@@ -7,7 +7,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
   version: string;
 };
 
-/** Deploy path. "/" for a root domain, "/kitchen-card/" for a sub-path. Set with KC_BASE. */
+/** Deploy path. "/" for a root domain, "/simmer/" for a sub-path. Set with KC_BASE. */
 const base = process.env.KC_BASE ?? '/';
 
 /** Preloads the two fonts used above the fold, using their hashed build names. */
@@ -46,7 +46,7 @@ function notFoundPage(): Plugin {
     generateBundle() {
       const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Not found · Kitchen Card</title>
+<meta name="robots" content="noindex,nofollow"><title>Not found · Simmer</title>
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <style>
 body{margin:0;min-height:100vh;background:linear-gradient(180deg,#8fd6ff,#eefaff 60%,#d9f6c4);color:#0b2b45;font:600 1.125rem/1.5 'Segoe UI',system-ui,sans-serif;padding:3rem 1.25rem}
@@ -79,8 +79,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'robots.txt', 'icons/*.png'],
       manifest: {
         id: base,
-        name: 'Kitchen Card',
-        short_name: 'Kitchen',
+        name: 'Simmer',
+        short_name: 'Simmer',
         description: 'Personal recipes, timers and cooking mode.',
         lang: 'en',
         start_url: base,

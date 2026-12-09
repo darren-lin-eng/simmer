@@ -18,7 +18,7 @@ import { sampleRecipes } from '../data/samples';
 import { BackupReminder } from './backup-reminder';
 
 export function RecipesIndex({ params }: { params: URLSearchParams }) {
-  useTitle('Recipes · Kitchen Card');
+  useTitle('Recipes · Simmer');
   const recipes = useApp((s) => s.recipes);
   const log = useApp((s) => s.log);
   const filter = paramsToFilter(params);

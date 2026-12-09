@@ -24,7 +24,7 @@ type Photo = { blob: Blob; url: string };
 export function FinishLog({ id, params }: { id: string; params: URLSearchParams }) {
   const recipes = useApp((s) => s.recipes);
   const recipe = recipes.find((r) => r.id === id);
-  useTitle(recipe ? `Log this cook, ${recipe.title} · Kitchen Card` : 'Not found · Kitchen Card');
+  useTitle(recipe ? `Log this cook, ${recipe.title} · Simmer` : 'Not found · Simmer');
 
   const [verdict, setVerdict] = useState<Choice>('none');
   const [servings, setServings] = useState(() => (recipe ? servingsFromParams(params, recipe) : 1));

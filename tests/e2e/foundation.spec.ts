@@ -6,7 +6,7 @@ test('first launch shows the sample recipes', async ({ page }) => {
   for (const t of ['Plain tomato sauce', 'Basic pancake batter', 'Steamed rice']) {
     await expect(page.getByRole('link', { name: new RegExp(t) })).toBeVisible();
   }
-  await expect(page).toHaveTitle('Recipes · Kitchen Card');
+  await expect(page).toHaveTitle('Recipes · Simmer');
 });
 
 test('opens in light theme even when the browser prefers dark', async ({ browser }) => {
@@ -29,8 +29,8 @@ test('unknown address shows the not-found screen', async ({ page }) => {
 test('manifest, robots and 404 page are served', async ({ request }) => {
   const m = await (await request.get('/manifest.webmanifest')).json();
   expect(m).toMatchObject({
-    name: 'Kitchen Card',
-    short_name: 'Kitchen',
+    name: 'Simmer',
+    short_name: 'Simmer',
     display: 'standalone',
     start_url: '/',
   });

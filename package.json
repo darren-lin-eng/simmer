@@ -1,5 +1,5 @@
 {
-  "name": "kitchen-card",
+  "name": "simmer",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -21,11 +21,18 @@
     "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "idb": "^8.0.4",
     "preact": "^10.29.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/cli": "^9.1.1",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/nunito": "^5.3.1",
     "@playwright/test": "^1.65.2",

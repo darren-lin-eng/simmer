@@ -61,7 +61,7 @@ function fromStored(p: StoredPhoto): PhotoRecord {
 }
 export type MetaValue = string | number | boolean | null | Record<string, unknown>;
 
-interface KitchenDB extends DBSchema {
+interface SimmerDB extends DBSchema {
   recipes: { key: string; value: Recipe };
   log: { key: string; value: LogEntry; indexes: { recipeId: string } };
   photos: { key: string; value: StoredPhoto };
@@ -98,17 +98,17 @@ export interface Store {
   close(): void;
 }
 
-export const DB_NAME = 'kitchen-card';
+export const DB_NAME = 'simmer';
 export const DB_VERSION = 1;
 
 export async function openStore(name = DB_NAME): Promise<Store> {
   if (typeof indexedDB === 'undefined') {
     throw new StorageError('unavailable', MESSAGES.unavailable);
   }
-  let db: IDBPDatabase<KitchenDB>;
+  let db: IDBPDatabase<SimmerDB>;
   try {
     db = await withTimeout(
-      openDB<KitchenDB>(name, DB_VERSION, {
+      openDB<SimmerDB>(name, DB_VERSION, {
         upgrade(d, oldVersion) {
           if (oldVersion < 1) {
             d.createObjectStore('recipes', { keyPath: 'id' });

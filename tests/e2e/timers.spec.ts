@@ -75,7 +75,7 @@ test('a short timer finishes, alarms, counts up and stops with one tap', async (
   await expect(egg.getByRole('timer')).not.toHaveText('+0:00 over');
   await page.getByRole('button', { name: /^Stop alarm · Egg/ }).click();
   await expect(page.locator('.app')).not.toHaveClass(/is-flashing/);
-  await expect(page).toHaveTitle('Timers · Kitchen Card');
+  await expect(page).toHaveTitle('Timers · Simmer');
   await expect(egg).toContainText('Done');
   await egg.getByRole('button', { name: 'Dismiss Egg' }).click();
   await expect(page.getByText('No timers running.')).toBeVisible();
@@ -113,7 +113,7 @@ test('a timer that ended while the app was closed shows as done with the true ov
       page.evaluate(
         () =>
           new Promise((r) => {
-            const q = indexedDB.open('kitchen-card');
+            const q = indexedDB.open('simmer');
             q.onsuccess = () => {
               const g = q.result.transaction('timers').objectStore('timers').count();
               g.onsuccess = () => {

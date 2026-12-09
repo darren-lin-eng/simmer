@@ -98,7 +98,7 @@ test('cook a recipe step by step with scaled ingredients, a timer, resume and fi
     page.evaluate(
       () =>
         new Promise((r) => {
-          const q = indexedDB.open('kitchen-card');
+          const q = indexedDB.open('simmer');
           q.onsuccess = () => {
             const g = q.result
               .transaction('meta')

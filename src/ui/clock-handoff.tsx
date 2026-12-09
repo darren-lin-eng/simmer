@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { answerClockPrompt, updateSettings, useApp } from '../state/store';
 import { clockShortcutUrl, isAppleMobile, openExternal } from '../lib/handoff';
 import { Dialog } from './dialog';
+import { isNative } from '../native/platform';
 
 /** The one-time Shortcut recipe, shared by the first-timer question and Settings. */
 export function ClockSetupSteps({ name }: { name: string }) {
@@ -38,8 +39,8 @@ export function ClockPrompt() {
       title="Ring on a locked phone too?"
     >
       <p>
-        iPhone only lets this app sound its alarm while it is open. Kitchen Card can also start the
-        same timer in the iPhone Clock app, which rings even when the phone is locked.
+        iPhone only lets this app sound its alarm while it is open. Simmer can also start the same
+        timer in the iPhone Clock app, which rings even when the phone is locked.
       </p>
       <p>It needs a shortcut called “{name}”, made once.</p>
       <details class="clock-how">
@@ -69,6 +70,8 @@ export function ClockPrompt() {
 /** The Settings section: on by default, the Shortcut name, set-up steps and a test. */
 export function ClockSection() {
   const s = useApp((st) => st.settings);
+  // The installed app rings through its own notifications, so the Clock hand-off is web-only.
+  if (isNative()) return null;
   const [error, setError] = useState('');
   const apple = isAppleMobile(navigator);
   const save = async (patch: Parameters<typeof updateSettings>[0]) => {
@@ -92,7 +95,7 @@ export function ClockSection() {
         </label>
         <p class="field-hint">
           The Clock timer rings even when the phone is locked. Starting one leaves this app for a
-          moment; tap “◀ Kitchen” at the top left to come back. It is a separate timer: pausing,
+          moment; tap “◀ Simmer” at the top left to come back. It is a separate timer: pausing,
           adding time or deleting here does not change it.
         </p>
         {!apple && <p class="field-hint">This works on an iPhone or iPad only.</p>}
@@ -105,7 +108,7 @@ export function ClockSection() {
             autocapitalize="words"
             onChange={(e) =>
               void save({
-                shortcutName: e.currentTarget.value.trim() || 'Kitchen Timer',
+                shortcutName: e.currentTarget.value.trim() || 'Simmer Timer',
                 shortcutReady: false,
               })
             }

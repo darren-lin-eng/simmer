@@ -34,7 +34,7 @@ function bigBackup() {
     createdAt: i,
     updatedAt: i,
   }));
-  return { app: 'kitchen-card', schemaVersion: 1, exportedAt: 1, recipes, log: [], photos: [] };
+  return { app: 'simmer', schemaVersion: 1, exportedAt: 1, recipes, log: [], photos: [] };
 }
 
 test('500 recipes: list renders and search stays quick', async ({ page, browserName }) => {

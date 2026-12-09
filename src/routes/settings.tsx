@@ -26,9 +26,11 @@ import { APP_VERSION } from '../ui/shell';
 import { onSoundChange, playBurst, soundOn, unlockAudio } from '../ui/alarm';
 import { SoundState } from './timers';
 import { ClockSection } from '../ui/clock-handoff';
+import { isNative } from '../native/platform';
+import { nativeSaveFile } from '../native/save';
 
 export function SettingsScreen() {
-  useTitle('Settings · Kitchen Card');
+  useTitle('Settings · Simmer');
   return (
     <div class="settings">
       <a class="back-link" href={href.recipes()}>
@@ -79,7 +81,9 @@ function BackupSection() {
 
   const finishSave = async (file: File) => {
     try {
-      const outcome = await saveFile(file, 'Kitchen Card backup');
+      const outcome = isNative()
+        ? await nativeSaveFile(file, 'Simmer backup')
+        : await saveFile(file, 'Simmer backup');
       setReady(undefined);
       if (outcome === 'cancelled') {
         setExportMsg('Backup not saved. The share sheet was closed.');
@@ -131,7 +135,7 @@ function BackupSection() {
       input.value = '';
     };
     if (file.size > MAX_IMPORT_BYTES) {
-      setImportErr('This file is too large to be a Kitchen Card backup. Nothing was changed.');
+      setImportErr('This file is too large to be a Simmer backup. Nothing was changed.');
       clear();
       return;
     }
@@ -345,6 +349,7 @@ const PERSISTED_TEXT: Record<Persisted, string> = {
 
 function StorageSection() {
   const persisted = useApp((s) => s.persisted);
+  const native = isNative();
   const [usage, setUsage] = useState<number | undefined>();
   const [asked, setAsked] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -380,7 +385,7 @@ function StorageSection() {
       <dl class="set-facts">
         <div>
           <dt>Kept on this phone</dt>
-          <dd>{PERSISTED_TEXT[persisted]}</dd>
+          <dd>{native ? 'Inside the app until you delete Simmer' : PERSISTED_TEXT[persisted]}</dd>
         </div>
         {usage !== undefined && (
           <div>
@@ -389,7 +394,7 @@ function StorageSection() {
           </div>
         )}
       </dl>
-      {persisted === 'no' && (
+      {!native && persisted === 'no' && (
         <div class="row-actions">
           <button type="button" class="btn" disabled={asking} onClick={() => void ask()}>
             Ask to keep data
@@ -404,8 +409,9 @@ function StorageSection() {
             : ''}
       </p>
       <p class="field-hint">
-        On iPhone, installing Kitchen Card to the Home Screen and opening it regularly is what keeps
-        the data.
+        {native
+          ? 'Deleting the app deletes its recipes, log and photos. When you reinstall or re-sign Simmer, install it over the existing app, and export a backup first.'
+          : 'On iPhone, installing Simmer to the Home Screen and opening it regularly is what keeps the data.'}
       </p>
     </section>
   );
@@ -565,11 +571,36 @@ function SoundSection() {
           {msg}
         </p>
       )}
-      <p class="set-note">
-        Timers keep exact time, but iOS may not play the alarm while the phone is locked or the app
-        is in the background. Keep the app open while cooking.
-      </p>
+      {isNative() ? (
+        <NotificationState />
+      ) : (
+        <p class="set-note">
+          Timers keep exact time, but iOS may not play the alarm while the phone is locked or the
+          app is in the background. Keep the app open while cooking.
+        </p>
+      )}
     </section>
+  );
+}
+
+/** Installed app: whether timer notifications can ring on a locked phone. */
+function NotificationState() {
+  const notify = useApp((s) => s.notify);
+  return (
+    <>
+      <p class="set-note">
+        While Simmer is open, the alarm plays here. When the phone is locked or Simmer is in the
+        background, a timer notification rings with the same alarm instead. With the ring switch on
+        silent or a Focus on, iOS may keep it quiet.
+      </p>
+      <p class="set-status" role="status">
+        {notify === 'granted'
+          ? 'Notifications are on.'
+          : notify === 'denied'
+            ? 'Notifications are off, so a locked phone will not ring. Turn them on in the iPhone Settings app under Apps, Simmer, Notifications.'
+            : 'Simmer asks to send notifications the first time you start a timer.'}
+      </p>
+    </>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { isNative } from '../native/platform';
 
 export type WakeStatus = 'pending' | 'on' | 'unsupported' | 'denied';
 
@@ -13,6 +14,24 @@ export function useWakeLock(active: boolean): WakeStatus {
 
   useEffect(() => {
     if (!active) return;
+    // The installed app asks iOS directly, which is reliable where the web API is not.
+    if (isNative()) {
+      let cancelled = false;
+      void import('@capacitor-community/keep-awake')
+        .then(async ({ KeepAwake }) => {
+          await KeepAwake.keepAwake();
+          if (!cancelled) setStatus('on');
+        })
+        .catch(() => {
+          if (!cancelled) setStatus('unsupported');
+        });
+      return () => {
+        cancelled = true;
+        void import('@capacitor-community/keep-awake')
+          .then(({ KeepAwake }) => KeepAwake.allowSleep())
+          .catch(() => undefined);
+      };
+    }
     const wl = (navigator as Navigator & { wakeLock?: WakeLock }).wakeLock;
     if (!wl) {
       setStatus('unsupported');

@@ -88,3 +88,34 @@ await Promise.all([
   png(faviconSvg(), 32, 'favicon-32.png'),
 ]);
 process.stdout.write('Icons written to public/icons\n');
+
+// Native iPhone app: a 1024 px opaque app icon and a plain sky splash with the icon's bubble.
+import { existsSync } from 'node:fs';
+const iosAssets = `${root}ios/App/App/Assets.xcassets/`;
+if (existsSync(iosAssets)) {
+  const splash = `<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7ccfff"/><stop offset="0.55" stop-color="#eef9ff"/><stop offset="1" stop-color="#d7f3bf"/>
+  </linearGradient></defs>
+  <rect width="2732" height="2732" fill="url(#s)"/>
+</svg>`;
+  // The bubble alone, without the icon's square sky tile.
+  const bubbleOnly = iconSvg(512).replace('<rect width="512" height="512" fill="url(#sky)"/>', '');
+  const mark = await sharp(Buffer.from(bubbleOnly)).resize(520, 520).png().toBuffer();
+  const splashPng = await sharp(Buffer.from(splash))
+    .composite([{ input: mark, gravity: 'center' }])
+    .png()
+    .toBuffer();
+  await Promise.all([
+    sharp(Buffer.from(iconSvg(512)))
+      .resize(1024, 1024)
+      .flatten({ background: PAPER })
+      .removeAlpha()
+      .png()
+      .toFile(`${iosAssets}AppIcon.appiconset/AppIcon-512@2x.png`),
+    ...['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png'].map((f) =>
+      sharp(splashPng).toFile(`${iosAssets}Splash.imageset/${f}`),
+    ),
+  ]);
+  process.stdout.write('iOS app icon and splash written\n');
+}

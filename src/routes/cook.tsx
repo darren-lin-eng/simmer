@@ -99,7 +99,7 @@ export function CookMode({ id, params }: { id: string; params: URLSearchParams }
   const root = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
 
-  useTitle(recipe ? `Cooking ${recipe.title} · Kitchen Card` : 'Not found · Kitchen Card');
+  useTitle(recipe ? `Cooking ${recipe.title} · Simmer` : 'Not found · Simmer');
 
   const recipeFound = Boolean(recipe);
   // Look for a saved position once, when the screen opens.

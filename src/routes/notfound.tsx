@@ -2,7 +2,7 @@ import { href } from '../ui/router';
 import { useTitle } from '../ui/hooks';
 
 export function NotFound() {
-  useTitle('Not found · Kitchen Card');
+  useTitle('Not found · Simmer');
   return (
     <div class="not-found">
       <h1 tabIndex={-1}>No recipe at this address</h1>

@@ -23,7 +23,7 @@ function verdictText(e: LogEntry): string {
 }
 
 export function LogScreen() {
-  useTitle('Log · Kitchen Card');
+  useTitle('Log · Simmer');
   const log = useApp((s) => s.log);
   const groups = groupByMonth(log);
 
@@ -111,9 +111,7 @@ export function LogEntryView({ id }: { id: string }) {
   const [gone, setGone] = useState(false);
   const [error, setError] = useState('');
   const date = entry ? formatDate(entry.madeAt) : '';
-  useTitle(
-    entry ? `${entry.recipeTitleAtTime}, ${date} · Kitchen Card` : 'Not found · Kitchen Card',
-  );
+  useTitle(entry ? `${entry.recipeTitleAtTime}, ${date} · Simmer` : 'Not found · Simmer');
 
   if (!entry) {
     if (gone) return null;

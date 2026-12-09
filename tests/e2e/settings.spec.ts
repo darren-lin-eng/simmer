@@ -49,7 +49,7 @@ async function exportBackup(page: Page): Promise<{ path: string; json: BackupJso
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export backup' }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toMatch(/^kitchen-card-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^simmer-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const path = await file.path();
   const json = JSON.parse(await readFile(path, 'utf8')) as BackupJson;
   await expect(page.getByRole('status').filter({ hasText: 'Backup downloaded.' })).toBeVisible();
@@ -71,11 +71,11 @@ test.beforeEach(async ({ page }) => {
 test('export downloads every recipe and records the date', async ({ page }) => {
   await openApp(page, '#/settings');
   await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
-  await expect(page).toHaveTitle('Settings · Kitchen Card');
+  await expect(page).toHaveTitle('Settings · Simmer');
   await expect(page.getByText('Never backed up')).toBeVisible();
 
   const { json } = await exportBackup(page);
-  expect(json.app).toBe('kitchen-card');
+  expect(json.app).toBe('simmer');
   expect(json.recipes.map((r) => r.title).sort()).toEqual(SAMPLES);
 
   const last = page.locator('.last-backup');
@@ -139,7 +139,7 @@ test('merge keeps recipes that are only on this phone and adds new ones', async 
   const extra = { ...first, id: 'from-backup', title: 'Lentil soup from the backup' };
   const backup = { ...json, recipes: [first, extra] };
 
-  await chooseFile(page, 'kitchen-card-backup.json', JSON.stringify(backup));
+  await chooseFile(page, 'simmer-backup.json', JSON.stringify(backup));
   const dialog = page.getByRole('dialog', { name: 'Import this backup' });
   await expect(dialog).toContainText('2 recipes, 0 log entries, 0 photos');
   await expect(dialog.getByRole('button', { name: 'Merge' })).toBeFocused();

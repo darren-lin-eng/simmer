@@ -12,12 +12,14 @@ import './styles/print.css';
 import { App } from './app';
 import { init } from './state/store';
 import { offerUpdate } from './ui/shell';
+import { isNative } from './native/platform';
 
 const root = document.getElementById('app');
 if (root) render(<App />, root);
 void init();
 
-if ('serviceWorker' in navigator) {
+// The installed app ships its files inside the app, so it needs no service worker.
+if (!isNative() && 'serviceWorker' in navigator) {
   const updateSW = registerSW({
     onNeedRefresh() {
       // Never reload on its own: the person may be mid-recipe.
