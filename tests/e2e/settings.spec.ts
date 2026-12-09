@@ -194,7 +194,7 @@ test('auto theme follows a phone set to dark', async ({ browser }) => {
 
 test('units and cooking text size are saved', async ({ page }) => {
   await openApp(page, '#/settings');
-  await expect(page.getByText('1 cup is 240 ml.')).toBeVisible();
+  await expect(page.getByText('1 cup is 240\u00a0ml.')).toBeVisible();
   await page.getByRole('radio', { name: 'US', exact: true }).check();
   await page.getByRole('radio', { name: 'Large', exact: true }).check();
   await expect.poll(() => storedSettings(page)).toMatchObject({ units: 'us', textSize: 'l' });

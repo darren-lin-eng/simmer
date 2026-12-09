@@ -281,3 +281,47 @@
     display: none;
   }
 }
+
+/* Four verdicts as an even 2 × 2 grid on a phone, one row when there is room. */
+.finish-verdict .segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 32rem;
+}
+
+.finish-verdict .segmented label {
+  border-left: 0;
+  border-top: 1px solid var(--rule-strong);
+  justify-content: center;
+}
+
+.finish-verdict .segmented label:nth-child(-n + 2) {
+  border-top: 0;
+}
+
+.finish-verdict .segmented label:nth-child(even) {
+  border-left: 1px solid var(--rule-strong);
+}
+
+@media (min-width: 560px) {
+  .finish-verdict .segmented {
+    grid-template-columns: repeat(4, auto);
+    width: fit-content;
+  }
+  .finish-verdict .segmented label {
+    border-top: 0;
+    border-left: 1px solid var(--rule-strong);
+  }
+  .finish-verdict .segmented label:first-child {
+    border-left: 0;
+  }
+}
+
+.finish-form .stepper {
+  width: fit-content;
+}
+
+.finish-form .servings {
+  justify-items: start;
+}

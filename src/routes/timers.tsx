@@ -159,7 +159,7 @@ function NewTimer() {
       <div class="presets" role="group" aria-label="Start a preset timer">
         {PRESETS.map((p) => (
           <button key={p} type="button" class="btn" onClick={() => start(p * 60000)}>
-            <span class="mono">{p}</span>&nbsp;min
+            {`${p}\u00a0min`}
           </button>
         ))}
       </div>

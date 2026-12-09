@@ -13,6 +13,7 @@ const routes = [
   ['timers', '#/timers'],
   ['cook', '#/recipes/sample-tomato-sauce/cook?s=4'],
   ['log', '#/log'],
+  ['finish', '#/recipes/sample-pancakes/finish?s=4'],
   ['settings', '#/settings'],
   ['notfound', '#/nope'],
 ];
@@ -29,7 +30,11 @@ for (const theme of themes) {
     );
     await page.goto('http://localhost:4173/#/');
     await page.waitForSelector('main h1');
-    await page.evaluate((t) => localStorage.setItem('kc-theme', t), theme);
+    await page.goto('http://localhost:4173/#/settings');
+    await page
+      .getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light', exact: true })
+      .check();
+    await page.waitForTimeout(200);
     // A couple of timers so the strip and board have content.
     await page.goto('http://localhost:4173/#/timers');
     await page.reload();

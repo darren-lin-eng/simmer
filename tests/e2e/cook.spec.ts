@@ -68,11 +68,11 @@ test('cook a recipe step by step with scaled ingredients, a timer, resume and fi
 
   // Start the step timer: its countdown replaces the button and shows in the strip.
   await page.getByRole('button', { name: 'Start 25:00 · simmer' }).click();
-  const card = page.getByRole('article', { name: `Timer ${TITLE} · Simmer` });
+  const card = page.getByRole('article', { name: `Timer Simmer · ${TITLE}` });
   await expect(card.getByRole('timer')).toHaveText(/^(25:00|24:5\d)$/);
   await expect(page.getByRole('button', { name: 'Start 25:00 · simmer' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Running timers' })).toContainText(
-    `${TITLE} · Simmer`,
+    `Simmer · ${TITLE}`,
   );
   await page.getByRole('button', { name: 'Back' }).click();
   await page.getByRole('button', { name: 'Next' }).click();

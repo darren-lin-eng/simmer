@@ -61,9 +61,10 @@ function findTimer(
   stepId: string,
   label: string,
 ): TimerState | undefined {
-  const suffix = ` · ${label}`;
+  // Timer labels start with the step's own label so the one-line strip shows what it is.
+  const prefix = `${label} · `;
   return timers.find(
-    (t) => t.recipeId === recipeId && t.stepId === stepId && t.label.endsWith(suffix),
+    (t) => t.recipeId === recipeId && t.stepId === stepId && t.label.startsWith(prefix),
   );
 }
 
@@ -424,7 +425,7 @@ function StepParts({
   const notes = recipe.notes.filter((n) => n.stepId === step.id);
 
   const start = (label: string, seconds: number) => {
-    const r = startTimer(`${recipe.title} · ${label}`, seconds * 1000, {
+    const r = startTimer(`${label} · ${recipe.title}`, seconds * 1000, {
       recipeId: recipe.id,
       stepId: step.id,
     });
